@@ -31,6 +31,10 @@ export const envSchema = z.object({
   PORT: z.string().min(1).optional(),
   // Maximum request body size in nginx notation (e.g. 80M); keep equal to the frontend's MAX_BODY_SIZE
   MAX_BODY_SIZE: z.string().min(1).default("80M"),
+  MSAL_CLIENT_ID: z.string().min(1),
+  MSAL_AUTHORITY: z.string().url(),
+  // Inline JWKS to verify tokens against instead of Entra ID; e2e tests only, refused in production
+  AUTH_TEST_JWKS: z.string().min(1).optional(),
 });
 
 export const envServer = envSchema.safeParse({
@@ -43,11 +47,18 @@ export const envServer = envSchema.safeParse({
   CA_CERT_PATH: process.env.CA_CERT_PATH,
   PORT: process.env.PORT,
   MAX_BODY_SIZE: process.env.MAX_BODY_SIZE,
+  MSAL_CLIENT_ID: process.env.MSAL_CLIENT_ID,
+  MSAL_AUTHORITY: process.env.MSAL_AUTHORITY,
+  AUTH_TEST_JWKS: process.env.AUTH_TEST_JWKS,
 });
 
 if (!envServer.success) {
   console.error("Environment variable validation failed:", envServer.error.issues);
   throw new Error("There is an error with the server environment variables");
+}
+
+if (envServer.data.AUTH_TEST_JWKS && envServer.data.APP_ENV === "production") {
+  throw new Error("AUTH_TEST_JWKS must not be set in production");
 }
 
 export const envServerSchema = envServer.data;
