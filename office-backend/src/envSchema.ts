@@ -29,6 +29,10 @@ export const envSchema = z.object({
   CERT_PATH: z.string().min(1).optional(),
   CA_CERT_PATH: z.string().min(1).optional(),
   PORT: z.string().min(1).optional(),
+  MSAL_CLIENT_ID: z.string().min(1),
+  MSAL_AUTHORITY: z.string().url(),
+  // Inline JWKS to verify tokens against instead of Entra ID; e2e tests only, refused in production
+  AUTH_TEST_JWKS: z.string().min(1).optional(),
 });
 
 export const envServer = envSchema.safeParse({
@@ -40,11 +44,18 @@ export const envServer = envSchema.safeParse({
   CERT_PATH: process.env.CERT_PATH,
   CA_CERT_PATH: process.env.CA_CERT_PATH,
   PORT: process.env.PORT,
+  MSAL_CLIENT_ID: process.env.MSAL_CLIENT_ID,
+  MSAL_AUTHORITY: process.env.MSAL_AUTHORITY,
+  AUTH_TEST_JWKS: process.env.AUTH_TEST_JWKS,
 });
 
 if (!envServer.success) {
   console.error("Environment variable validation failed:", envServer.error.issues);
   throw new Error("There is an error with the server environment variables");
+}
+
+if (envServer.data.AUTH_TEST_JWKS && envServer.data.APP_ENV === "production") {
+  throw new Error("AUTH_TEST_JWKS must not be set in production");
 }
 
 export const envServerSchema = envServer.data;
