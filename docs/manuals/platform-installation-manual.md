@@ -46,7 +46,43 @@ De definitie van de Helm chart is te vinden in de `charts/office-add-in` directo
 een [README.md](../../charts/office-add-in/README.md) bestand met meer informatie over de installatie en configuratie 
 van de add-in.
 
-Controleer de `values.yaml` file in de Helm chart voor de configuratie opties. De belangrijkste opties die aangepast
+Controleer de `values.yaml` file in de Helm chart voor de configuratie opties. De opties die verplicht ingevuld
 moeten worden zijn:
-- `backend.apiBaseUrl`: De basis URL van de Open Zaak API's die de add-in gebruikt.
-- `backend.jwtSecret`: De secret key die gebruikt wordt voor het genereren en valideren van JWT tokens.
+- `common.frontendUrl`: De publieke URL waarop de add-in gehost wordt (de frontend).
+- `common.msalTenantId`: De Directory (tenant) ID van de app registratie in Entra ID.
+- `common.msalClientId`: De Application (client) ID van de app registratie in Entra ID.
+- `backend.zgwApis.url`: De basis URL van de Open Zaak API's die de add-in gebruikt.
+- `backend.zgwApis.secret`: De secret key die gebruikt wordt voor het ondertekenen van de JWT tokens richting Open Zaak.
+- `backend.msalSecret`: De client secret van de app registratie in Entra ID.
+
+De laatste twee zijn secrets; zie hieronder hoe die aan de chart worden meegegeven.
+
+### Secrets
+De backend gebruikt twee secrets: de secret key voor Open Zaak (`JWT_SECRET`) en de client secret van Entra ID
+(`MSAL_SECRET`). De backend leest beide uit een Kubernetes Secret, nooit als platte waarde in de Deployment. Er zijn
+twee manieren om dat Secret te vullen:
+
+1. **Via de values (standaard).** Vul `backend.zgwApis.secret` en `backend.msalSecret` in. De chart maakt dan zelf
+   een Secret `<release>-zgw-office-addin-backend` aan met de keys `jwt-secret` en `msal-secret`. Bij een wijziging
+   van een secret herstart de backend automatisch.
+2. **Via een bestaand Secret.** Maak zelf een Secret aan, of laat dat vullen door bijvoorbeeld External Secrets
+   vanuit OpenBao of Azure Key Vault, en verwijs ernaar met `backend.existingSecret`. De secrets hoeven dan niet in
+   de values te staan, en de chart maakt geen eigen Secret aan. Wijzigt het Secret, herstart dan zelf de backend
+   (bijvoorbeeld met `kubectl rollout restart deployment`).
+
+Voorbeeld van de tweede manier:
+
+```bash
+kubectl create secret generic office-addin-secrets \
+  --from-literal=jwt-secret='<secret key voor Open Zaak>' \
+  --from-literal=msal-secret='<client secret van Entra ID>'
+```
+
+```yaml
+backend:
+  existingSecret: office-addin-secrets
+  # Alleen nodig als de keys in het Secret anders heten dan jwt-secret en msal-secret
+  existingSecretKeys:
+    jwtSecret: jwt-secret
+    msalSecret: msal-secret
+```
