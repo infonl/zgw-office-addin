@@ -33,6 +33,14 @@ helm repo add officeaddin https://infonl.github.io/zgw-office-addin/
 helm repo update
 ```
 
+### Maximale uploadgrootte
+Documenten worden base64-gecodeerd naar de backend gestuurd, waardoor een verzoek ongeveer 4/3 keer zo groot is als
+het document. `frontend.maxBodySize` (standaard `80M`, genoeg voor documenten tot ongeveer 60 MB) bepaalt de maximale
+grootte van een verzoek, zowel in de frontend proxy als in de backend. Een ingress vóór de add-in moet minstens
+dezelfde grootte toestaan; ingress-nginx staat standaard maar 1 MB toe, stel daar bijvoorbeeld
+`nginx.ingress.kubernetes.io/proxy-body-size: 80m` in. Gaat het verkeer van de backend naar Open Zaak ook via een
+ingress, dan geldt daar hetzelfde.
+
 ### Helm chart en values
 De definitie van de Helm chart is te vinden in de `charts/office-add-in` directory van de repository, daar staat ook
 een [README.md](../../charts/office-add-in/README.md) bestand met meer informatie over de installatie en configuratie 
