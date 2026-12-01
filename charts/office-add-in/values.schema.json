@@ -97,7 +97,20 @@
         },
         "msalSecret": {
           "type": "string",
-          "description": "Client secret for MSAL authentication towards Azure AD"
+          "description": "Client secret for MSAL authentication towards Azure AD. Ignored when existingSecret is set."
+        },
+        "existingSecret": {
+          "type": "string",
+          "description": "Name of an existing Secret with the ZGW API secret and the MSAL client secret. When empty, the chart creates a Secret from zgwApis.secret and msalSecret."
+        },
+        "existingSecretKeys": {
+          "type": "object",
+          "description": "Keys in the Secret (existing or created by the chart) for each secret",
+          "additionalProperties": false,
+          "properties": {
+            "jwtSecret": { "type": "string", "minLength": 1 },
+            "msalSecret": { "type": "string", "minLength": 1 }
+          }
         },
         "zgwApis": {
           "type": "object",
@@ -111,7 +124,7 @@
             },
             "secret": {
               "type": "string",
-              "description": "Shared secret for ZGW API authentication"
+              "description": "Shared secret for ZGW API authentication. Ignored when existingSecret is set."
             }
           }
         },

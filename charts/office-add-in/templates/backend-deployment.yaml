@@ -11,9 +11,15 @@ spec:
       {{- include "office-add-in.backend.selectorLabels" . | nindent 6 }}
   template:
     metadata:
-      {{- with .Values.backend.podAnnotations }}
+      {{- if or .Values.backend.podAnnotations (not .Values.backend.existingSecret) }}
       annotations:
+        {{- with .Values.backend.podAnnotations }}
         {{- toYaml . | nindent 8 }}
+        {{- end }}
+        {{- if not .Values.backend.existingSecret }}
+        # Restart the backend when the chart's Secret changes
+        checksum/secret: {{ include (print $.Template.BasePath "/backend-secret.yaml") . | sha256sum }}
+        {{- end }}
       {{- end }}
       labels:
         {{- with .Values.common.podLabels }}
@@ -44,7 +50,10 @@ spec:
             - name: APP_ENV
               value: {{ .Values.common.appEnv | default "production" | quote }}
             - name: JWT_SECRET
-              value: {{ .Values.backend.zgwApis.secret | required "backend.zgwApis.secret is required" | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "office-add-in.backend.secretName" . }}
+                  key: {{ .Values.backend.existingSecretKeys.jwtSecret }}
             - name: API_BASE_URL
               value: {{ .Values.backend.zgwApis.url | required "backend.zgwApis.url is required" | quote }}
             - name: FRONTEND_URL
@@ -54,7 +63,10 @@ spec:
             - name: MSAL_AUTHORITY
               value: "https://login.microsoftonline.com/{{ .Values.common.msalTenantId | required "common.msalTenantId is required" }}"
             - name: MSAL_SECRET
-              value: {{ .Values.backend.msalSecret | required "backend.msalSecret is required" | quote }}
+              valueFrom:
+                secretKeyRef:
+                  name: {{ include "office-add-in.backend.secretName" . }}
+                  key: {{ .Values.backend.existingSecretKeys.msalSecret }}
             - name: MAX_BODY_SIZE
               value: {{ .Values.frontend.maxBodySize | default "80M" | quote }}
           livenessProbe:
