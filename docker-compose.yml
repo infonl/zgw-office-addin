@@ -41,6 +41,7 @@ services:
       - MSAL_CLIENT_ID=${MSAL_CLIENT_ID}
       - MSAL_AUTHORITY=${MSAL_AUTHORITY}
       - MSAL_SECRET=${MSAL_SECRET}
+      - MAX_BODY_SIZE=20M
     healthcheck:
       test: ["CMD-SHELL", "wget -O- -q http://127.0.0.1:3003/health || exit 1"]
       interval: 10s

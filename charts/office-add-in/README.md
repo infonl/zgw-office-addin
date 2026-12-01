@@ -1,6 +1,6 @@
 # zgw-office-addin
 
-![Version: 0.0.93](https://img.shields.io/badge/Version-0.0.93-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.2.0](https://img.shields.io/badge/AppVersion-0.2.0-informational?style=flat-square)
+![Version: 0.0.94](https://img.shields.io/badge/Version-0.0.94-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.2.0](https://img.shields.io/badge/AppVersion-0.2.0-informational?style=flat-square)
 
 A Helm chart for deploying the zgw-office-addin (frontend and backend)
 
@@ -57,7 +57,7 @@ The Github workflow will perform helm-linting and will bump the version if neede
 | frontend.image.repository | string | `"ghcr.io/infonl/zgw-office-addin-frontend"` |  |
 | frontend.image.tag | string | `"0.11.0@sha256:9a6b3e9023b8cfba152a84dd7477e079490fc7d35562d32e0dc094be81a7f7a2"` |  |
 | frontend.imagePullSecrets | list | `[]` | Image pull secrets for the frontend deployment |
-| frontend.maxBodySize | string | `"80M"` | Maximum content body size (e.g. for attachments) |
+| frontend.maxBodySize | string | `"80M"` | Maximum request body size for uploads, in nginx notation (e.g. 80M). Applies to both the frontend proxy and the backend; documents are sent base64-encoded, so allow about 4/3 of the largest file size |
 | frontend.nodeSelector | object | `{}` | Node selector for the frontend deployment |
 | frontend.podAnnotations | object | `{}` | Pod annotations for the frontend deployment |
 | frontend.podLabels | object | `{}` | Extra pod labels for the frontend pod (merged over common.podLabels) |

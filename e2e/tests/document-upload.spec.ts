@@ -38,6 +38,27 @@ test.describe("document-upload", () => {
     });
   });
 
+  test("upload document over 1 MiB to zaak shows success confirmation", async ({
+    openWithMock,
+  }) => {
+    // 2 MiB becomes ~2.7 MiB base64 in the JSON body: above the 1 MiB defaults of nginx and Fastify
+    const taskpane = await openWithMock({ paddingBytes: 2 * 1024 * 1024 });
+
+    await findZaak(taskpane);
+    await expect(taskpane.getByText("Documentgegevens", { exact: true })).toBeVisible();
+
+    await taskpane.getByLabel("Informatieobjecttype").selectOption({ index: 1 });
+    await taskpane.getByLabel("Status").selectOption("definitief");
+    const today = new Date().toISOString().split("T")[0];
+    await taskpane.getByLabel("Creatiedatum").fill(today);
+
+    await taskpane.getByRole("button", { name: "Document koppelen" }).click();
+
+    await expect(taskpane.getByText("Document gekoppeld", { exact: true })).toBeVisible({
+      timeout: 30_000,
+    });
+  });
+
   test("unsupported file type shows FileNotSupported error", async ({ openWithMock }) => {
     const taskpane = await openWithMock({ fileName: "test-document.xyz" });
 
