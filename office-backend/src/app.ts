@@ -15,9 +15,12 @@ import fs from "fs";
 import { envServerSchema } from "./envSchema";
 import { exchangeBootstrapTokenForGraphToken } from "./service/oboService";
 import { TokenService } from "./service/TokenService";
+import { toBytes } from "./util/byteSize";
 
 let fastify: FastifyInstance;
 const isLocal = envServerSchema.APP_ENV === "local";
+// Documents arrive base64-encoded in the JSON body; Fastify's default limit is 1 MiB
+const bodyLimit = toBytes(envServerSchema.MAX_BODY_SIZE);
 
 if (isLocal && envServerSchema.KEY_PATH && envServerSchema.CERT_PATH) {
   const keyPath = path.resolve(__dirname, envServerSchema.KEY_PATH);
@@ -33,12 +36,13 @@ if (isLocal && envServerSchema.KEY_PATH && envServerSchema.CERT_PATH) {
     httpsOptions.ca = fs.readFileSync(caPath);
   }
 
-  fastify = Fastify({ https: httpsOptions });
+  fastify = Fastify({ https: httpsOptions, bodyLimit });
   LoggerService.log(`[backend] Using TLS key at ${keyPath} and cert at ${certPath}`);
 } else {
-  fastify = Fastify();
+  fastify = Fastify({ bodyLimit });
   LoggerService.log(`[backend] Running without TLS (env: ${envServerSchema.APP_ENV})`);
 }
+LoggerService.log(`[backend] Maximum request body size: ${envServerSchema.MAX_BODY_SIZE}`);
 
 const allowedOrigins = envServerSchema.FRONTEND_URL ? [envServerSchema.FRONTEND_URL] : [];
 
