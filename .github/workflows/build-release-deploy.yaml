@@ -36,7 +36,7 @@ concurrency:
 
 jobs:
   validate-input:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       version-bump: ${{ github.event.inputs.version_bump || 'minor' }}
     steps:
@@ -57,7 +57,7 @@ jobs:
   # - A manual dispatch on a hotfix/* branch uses the explicit hotfix_version input as-is, which
   #   is the only way a patch number ever changes.
   determine-version:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [validate-input]
     outputs:
       old-version: ${{ steps.prev-tag.outputs.tag }}
@@ -166,7 +166,7 @@ jobs:
           echo "Previous release tag: ${PREV_TAG:-none}"
 
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [validate-input, determine-version]
 
     steps:
@@ -266,7 +266,7 @@ jobs:
 
   create-release:
     needs: [build, determine-version]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: ${{ needs.determine-version.outputs.release-type != 'none' && (github.event_name != 'push' || !contains(github.event.head_commit.message, 'update zgw-office-addin-docker-images to')) }}
     env:
       NEXT_VERSION: ${{ needs.determine-version.outputs.version }}
@@ -332,7 +332,7 @@ jobs:
 
   create-docker-image:
     needs: [build, determine-version]
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: ${{ github.event_name != 'push' || !contains(github.event.head_commit.message, 'update zgw-office-addin-docker-images to') }}
     permissions:
       contents: read
@@ -419,7 +419,7 @@ jobs:
     needs: [determine-version, create-docker-image]
     env:
       NEXT_VERSION: ${{ needs.determine-version.outputs.release-type == 'dev' && format('{0}.{1}', needs.determine-version.outputs.version, github.run_number) || needs.determine-version.outputs.version }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     if: ${{ needs.determine-version.outputs.release-type != 'none' && vars.ENABLE_AUTOMATIC_PROVISION == 'true' }}
     steps:

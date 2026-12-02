@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   update-api-specs:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: ${{ github.event.pull_request.user.login == 'renovate[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
       - name: Checkout PR branch

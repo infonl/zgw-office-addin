@@ -19,7 +19,7 @@ concurrency:
 
 jobs:
   helm-lint:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     outputs:
       changed: ${{ steps.list-changed.outputs.changed }}
       needsbump: ${{ steps.testbump.outputs.needsbump }}
@@ -66,7 +66,7 @@ jobs:
           fi
 
   helm-test:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: helm-lint
     if: ${{ needs.helm-lint.outputs.changed == 'true' }}
     steps:
@@ -129,7 +129,7 @@ jobs:
             --helm-extra-set-args "--set frontend.image.tag=test --set frontend.image.pullPolicy=Never --set backend.image.tag=test --set backend.image.pullPolicy=Never"
 
   bump-chart:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: helm-lint
     if: ${{ failure() && needs.helm-lint.outputs.needsbump == 'true' && github.event_name == 'pull_request' }}
     steps:
@@ -151,7 +151,7 @@ jobs:
           git push
 
   helm-docs:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: helm-lint
     if: ${{ needs.helm-lint.outputs.changed == 'true' && github.event_name == 'pull_request' }}
     steps:
