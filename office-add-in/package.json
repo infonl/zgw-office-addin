@@ -90,7 +90,7 @@
     "less-loader": "13.0.0",
     "office-addin-cli": "3.0.1",
     "office-addin-debugging": "7.0.1",
-    "office-addin-dev-certs": "2.0.10",
+    "office-addin-dev-certs": "3.0.1",
     "office-addin-lint": "3.0.10",
     "office-addin-manifest": "3.0.1",
     "office-addin-mock": "4.0.1",
