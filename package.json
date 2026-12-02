@@ -31,10 +31,10 @@
     "check": "npm run types && npm run lint && npm run prettier && npm run validate && npm run test"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "4.1.11",
-    "@vitest/ui": "4.1.11",
+    "@vitest/coverage-v8": "5.1.2",
+    "@vitest/ui": "5.1.2",
     "turbo": "2.11.5",
-    "vitest": "4.1.11"
+    "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=22.0.0"
