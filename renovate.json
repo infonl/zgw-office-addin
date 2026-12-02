@@ -75,6 +75,14 @@
         "before 6am"
       ],
       "automerge": true
+    },
+    {
+      "description": [
+        "Open Zaak updates change the API specs (scripts/update-api-specs.sh) and need a review, also for patches and digests"
+      ],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/openzaak/open-zaak", "openzaak/open-zaak"],
+      "automerge": false
     }
   ]
 }
