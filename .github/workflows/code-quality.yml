@@ -30,6 +30,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check that the API specs match the Open Zaak version in docker-compose.yml
+        run: scripts/update-api-specs.sh --check
+
       - name: Generate types
         run: npm run types
 

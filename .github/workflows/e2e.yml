@@ -8,12 +8,39 @@ on:
     # Nightly at 05:00 UTC
     - cron: "0 5 * * *"
   workflow_dispatch:
+  # PRs that change the Open Zaak version, the API specs or the e2e setup
+  pull_request:
+    paths:
+      - docker-compose.yml
+      - docker-compose.e2e.yml
+      - resources/api-specs/**
+      - scripts/docker-compose/**
+      - e2e/**
+      - .github/workflows/e2e.yml
+
+permissions:
+  contents: read
+
+# One run per branch; a new push to a PR cancels the run of the older commit
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   e2e:
-    name: Playwright E2E
+    name: Playwright E2E (Open Zaak ${{ matrix.openzaak }})
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # The Open Zaak version in docker-compose.yml, which the API specs and types are generated from
+          - openzaak: from docker-compose.yml
+            image: ""
+          # Other Open Zaak versions used by supported PodiumD releases; update these by hand
+          - openzaak: 1.31.1 (PodiumD 4.11)
+            image: docker.io/openzaak/open-zaak:1.31.1@sha256:63448221142145b0f56eabadaa9ef9578dd4aacc7f95476bd5368f767883ada0
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -46,13 +73,23 @@ jobs:
             -out office-add-in/ssl-certs/cert.pem \
             -subj "/CN=localhost"
           cp office-add-in/ssl-certs/cert.pem office-add-in/ssl-certs/ca-cert.pem
+          # OpenSSL 3 writes the key as 0600 for the runner user; the frontend runs as uid 10001 and must read it
+          chmod 644 office-add-in/ssl-certs/key.pem
+
+      - name: Select Open Zaak image
+        run: |
+          compose_file="docker-compose.yml:docker-compose.e2e.yml"
+          if [ -n "$OPENZAAK_IMAGE" ]; then
+            printf 'services:\n  openzaak.local:\n    image: %s\n  openzaak-init:\n    image: %s\n' \
+              "$OPENZAAK_IMAGE" "$OPENZAAK_IMAGE" > docker-compose.openzaak.yml
+            compose_file="$compose_file:docker-compose.openzaak.yml"
+          fi
+          echo "COMPOSE_FILE=$compose_file" >> "$GITHUB_ENV"
+        env:
+          OPENZAAK_IMAGE: ${{ matrix.image }}
 
       - name: Start stack
-        run: |
-          docker compose \
-            -f docker-compose.yml \
-            -f docker-compose.e2e.yml \
-            up -d --build --wait
+        run: docker compose up -d --build --wait
         env:
           COMPOSE_HTTP_TIMEOUT: 120
 
@@ -61,18 +98,20 @@ jobs:
         env:
           CI: "true"
 
+      - name: Show container status and logs
+        if: failure()
+        run: |
+          docker compose ps -a
+          docker compose logs --no-color --tail 200
+
       - name: Upload Playwright report
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         if: failure()
         with:
-          name: playwright-report
+          name: playwright-report-${{ strategy.job-index }}
           path: e2e/playwright-report/
           retention-days: 7
 
       - name: Tear down stack
         if: always()
-        run: |
-          docker compose \
-            -f docker-compose.yml \
-            -f docker-compose.e2e.yml \
-            down -v
+        run: docker compose down -v

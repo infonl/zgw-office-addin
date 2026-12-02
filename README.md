@@ -70,6 +70,19 @@ This project is licensed under the EUPL-1.2-or-later - see the [LICENSE](LICENSE
 
 This repository uses automatically generated TypeScript types from the backend OpenAPI specifications.
 
+The specifications in `resources/api-specs/` are the Zaken, Documenten and Catalogi specs of the Open Zaak version in
+`docker-compose.yml`; `npm run types` generates the types from them without network access.
+
+- After changing the Open Zaak version in `docker-compose.yml`, run `scripts/update-api-specs.sh` and `npm run types`.
+  Do not edit the specs by hand.
+- CI fails when the specs are of another Open Zaak version (`scripts/update-api-specs.sh --check`). On Renovate PRs that
+  bump Open Zaak, the `Update API specs` workflow updates and pushes the specs. Until that push, the check on the first
+  commit of the PR fails; it passes on the pushed commit.
+- The check compares only the Open Zaak version in the header of each spec, not its content, so it does not detect hand
+  edits.
+- The e2e tests run against the Open Zaak version in `docker-compose.yml` and against the other Open Zaak versions of
+  supported PodiumD releases, listed in `.github/workflows/e2e.yml`.
+
 ### Using ApiType
 
 The generic `ApiType` type from `generated/api-type.ts` allows to directly retrieve a schema type from any OpenAPI spec:

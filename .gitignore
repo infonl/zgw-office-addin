@@ -46,3 +46,6 @@ coverage/
 **/coverage/
 e2e/test-results/
 e2e/playwright-report/
+
+# Open Zaak image override written by the e2e workflow
+docker-compose.openzaak.yml
