@@ -7,7 +7,8 @@
 # against: the openzaak/open-zaak image in docker-compose.yml.
 #
 #   scripts/update-api-specs.sh           download the Zaken, Documenten and Catalogi specs of that Open Zaak version
-#   scripts/update-api-specs.sh --check   fail if the stored specs are of another Open Zaak version (offline)
+#   scripts/update-api-specs.sh --check   fail if the stored specs are of another Open Zaak version or contain a remote
+#                                         $ref (offline; compares the version header only, not the content)
 #
 # The Zaken and Documenten specs reference Catalogi schemas by URL; those references are pointed at the local
 # Catalogi spec, so generating the types needs no network access.
@@ -20,8 +21,9 @@ COMPOSE_FILE="$ROOT_DIR/docker-compose.yml"
 
 # file name in resources/api-specs : Open Zaak component
 SPECS=("zrc-openapi.yaml:zaken" "drc-openapi.yaml:documenten" "ztc-openapi.yaml:catalogi")
+# A $ref to a URL, with optional YAML quotes around the key and the value
 # shellcheck disable=SC2016 # $ref is meant literally
-REMOTE_REF='\$ref: *https?://'
+REMOTE_REF='["'"'"']?\$ref["'"'"']?[[:space:]]*:[[:space:]]*["'"'"']?https?://'
 
 openzaak_version() {
   local version
@@ -55,6 +57,7 @@ check() {
   done
   if ((failures > 0)); then
     echo "Run scripts/update-api-specs.sh to update the specs." >&2
+    echo "On a Renovate PR that bumps Open Zaak, the 'Update API specs' workflow pushes the new specs; this check then passes." >&2
     exit 1
   fi
 }

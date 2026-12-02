@@ -18,6 +18,14 @@ on:
       - e2e/**
       - .github/workflows/e2e.yml
 
+permissions:
+  contents: read
+
+# One run per branch; a new push to a PR cancels the run of the older commit
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   e2e:
     name: Playwright E2E (Open Zaak ${{ matrix.openzaak }})
