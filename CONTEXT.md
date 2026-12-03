@@ -41,7 +41,7 @@ The Office add-in panel rendered alongside the document or mail item. The primar
 _Avoid_: Sidebar, panel, add-in UI
 
 **Bootstrap token**:
-The short-lived JWT obtained from `Office.auth.getAccessToken()`. Sent by the frontend to the backend in the `Authorization` header. The backend decodes it (without signature verification) to extract user info.
+The short-lived JWT obtained from `Office.auth.getAccessToken()`. Sent by the frontend to the backend in the `Authorization` header. The backend verifies it against the Entra ID tenant (signature from the tenant's JWKS, issuer, audience = the add-in client ID, expiry) and extracts user info from it.
 _Avoid_: Access token, Office token, SSO token
 
 **NLX audit header** (`X-NLX-Logrecord-ID`):

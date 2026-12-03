@@ -21,6 +21,10 @@ configuratie.
 Maak een secret key aan die gebruikt wordt voor het genereren en valideren van JWT tokens voor veilige communicatie 
 tussen de add-in backend en Open Zaak API's. Deze sleutel moet veilig worden bewaard en niet openbaar worden gemaakt.
 
+De backend controleert bij ieder verzoek het token van de gebruiker tegen de Entra ID tenant (handtekening, issuer,
+audience en geldigheid) en haalt daarvoor de publieke sleutels op bij `https://login.microsoftonline.com`. De backend
+moet die host dus kunnen bereiken; dat was al nodig voor het ophalen van Microsoft Graph tokens (OBO).
+
 ## Installatie van de ZGW Office Add-In
 
 De installatie van de ZGW Office Add-In bestaat uit het installeren van de frontend en backend componenten. Hiervoor is

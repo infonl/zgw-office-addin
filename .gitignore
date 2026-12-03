@@ -28,6 +28,8 @@ node_modules/
 .env.local.frontend
 .turbo/
 *.pem
+# Test-only signing key for e2e tokens, trusted only via AUTH_TEST_JWKS in docker-compose.e2e.yml
+!e2e/fixtures/test-signing-key.pem
 *.srl
 openzaak-database-data
 office-add-in/docker-metadata.json

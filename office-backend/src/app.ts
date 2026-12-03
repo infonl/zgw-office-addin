@@ -71,7 +71,11 @@ fastify.addHook("onRequest", (request, reply, done) => {
 fastify.addHook("onRequest", onRequestLoggerHook);
 
 const httpService = new HttpService();
-const tokenService = new TokenService();
+const tokenService = TokenService.fromMsalConfig({
+  clientId: envServerSchema.MSAL_CLIENT_ID,
+  authority: envServerSchema.MSAL_AUTHORITY,
+  testJwks: envServerSchema.AUTH_TEST_JWKS,
+});
 const zaakService = new ZaakService(httpService);
 const zaakController = new ZaakController(tokenService, zaakService);
 
