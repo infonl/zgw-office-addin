@@ -51,6 +51,12 @@ jobs:
         if: steps.list-changed.outputs.changed == 'true'
         run: ct lint --target-branch ${{ github.event.repository.default_branch }} --validate-maintainers=false
 
+      - name: Run chart unit tests
+        if: steps.list-changed.outputs.changed == 'true'
+        run: |
+          helm plugin install https://github.com/helm-unittest/helm-unittest.git --version v1.2.1 --verify=false
+          helm unittest charts/office-add-in
+
       - name: Test if chart version needs bump
         id: testbump
         if: ${{ always() && steps.list-changed.outputs.changed == 'true' && github.event_name == 'pull_request' }}

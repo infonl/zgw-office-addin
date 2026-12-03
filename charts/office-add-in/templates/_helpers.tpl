@@ -47,6 +47,13 @@ We truncate at 57 chars in order to provide space for the suffix
 {{- end }}
 
 {{/*
+Name of the Secret holding the backend's JWT and MSAL secrets: an existing one, or the chart's own
+*/}}
+{{- define "office-add-in.backend.secretName" -}}
+{{- .Values.backend.existingSecret | default (include "office-add-in.backend.fullname" .) }}
+{{- end }}
+
+{{/*
 Common labels
 */}}
 {{- define "office-add-in.all.labels" -}}
