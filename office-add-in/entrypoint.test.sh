@@ -99,6 +99,17 @@ diff -u "$MANIFEST_OFFICE_FILE" "$TEST_MANIFEST_OFFICE"
 diff -u "$MANIFEST_OUTLOOK_FILE" "$TEST_MANIFEST_OUTLOOK"
 diff -u "$ROOT_DIR/nginx.conf.template" "$NGINX_CONFIG_FILE"
 
+# Uploads go through /proxy/, so it must carry the configured body size instead of nginx's 1 MiB default
+echo
+echo "Upload body size:"
+PROXY_LOCATION=$(awk '/location \/proxy\/ \{/,/^    \}/' "$NGINX_CONFIG_FILE")
+if echo "$PROXY_LOCATION" | grep -qF "client_max_body_size $MAX_BODY_SIZE;"; then
+  echo "PASS: /proxy/ sets client_max_body_size $MAX_BODY_SIZE"
+else
+  echo "FAIL: /proxy/ does not set client_max_body_size $MAX_BODY_SIZE" >&2
+  FAILURES=$((FAILURES + 1))
+fi
+
 # Run the entrypoint against copies of both manifests, with the Outlook manifest modified by the
 # given sed expression ("-" leaves it out), and expect it to refuse to start with the given error
 # for the Outlook manifest. An optional fourth argument overrides FRONTEND_URL.

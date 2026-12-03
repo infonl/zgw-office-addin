@@ -29,6 +29,8 @@ export const envSchema = z.object({
   CERT_PATH: z.string().min(1).optional(),
   CA_CERT_PATH: z.string().min(1).optional(),
   PORT: z.string().min(1).optional(),
+  // Maximum request body size in nginx notation (e.g. 80M); keep equal to the frontend's MAX_BODY_SIZE
+  MAX_BODY_SIZE: z.string().min(1).default("80M"),
 });
 
 export const envServer = envSchema.safeParse({
@@ -40,6 +42,7 @@ export const envServer = envSchema.safeParse({
   CERT_PATH: process.env.CERT_PATH,
   CA_CERT_PATH: process.env.CA_CERT_PATH,
   PORT: process.env.PORT,
+  MAX_BODY_SIZE: process.env.MAX_BODY_SIZE,
 });
 
 if (!envServer.success) {

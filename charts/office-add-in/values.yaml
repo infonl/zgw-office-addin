@@ -24,7 +24,7 @@ frontend:
   # -- If enabled nginx will also listen on port 443. You will need to volume map a key
   # and certificate valid for your frontendUrl
   enableHttps: false
-  # -- Maximum content body size (e.g. for attachments)
+  # -- Maximum request body size for uploads, in nginx notation (e.g. 80M). Applies to both the frontend proxy and the backend; documents are sent base64-encoded, so allow about 4/3 of the largest file size
   maxBodySize: 80M
   # -- Resource limits and requests for the frontend container
   resources:
