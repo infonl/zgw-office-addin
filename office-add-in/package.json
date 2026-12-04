@@ -65,7 +65,7 @@
   "devDependencies": {
     "@babel/core": "8.1.4",
     "@babel/preset-env": "8.1.4",
-    "@babel/preset-typescript": "8.0.1",
+    "@babel/preset-typescript": "8.0.7",
     "@prettier/plugin-xml": "3.4.2",
     "@tanstack/eslint-plugin-query": "5.108.4",
     "@testing-library/dom": "10.4.2",
