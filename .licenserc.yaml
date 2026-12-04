@@ -38,4 +38,6 @@ header:
     - "**/*.example.cnf"
     - ".hintrc"
     - "**/entrypoint.sh"
+    # Copies of the Open Zaak API specs (Dimpact, EUPL), written by scripts/update-api-specs.sh; their header names the source
+    - "resources/api-specs"
   comment: on-failure
