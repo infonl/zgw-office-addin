@@ -1,0 +1,45 @@
+# SPDX-FileCopyrightText: 2026 INFO.nl
+# SPDX-License-Identifier: EUPL-1.2+
+
+# When Renovate bumps the Open Zaak image in docker-compose.yml, update the API specs in resources/api-specs/ to that
+# Open Zaak version and push them to the PR branch, so the type check and the e2e tests of the PR use the new specs.
+
+name: Update API specs
+
+on:
+  pull_request:
+    paths:
+      - docker-compose.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  update-api-specs:
+    runs-on: ubuntu-26.04
+    if: ${{ github.event.pull_request.user.login == 'renovate[bot]' && github.event.pull_request.head.repo.full_name == github.repository }}
+    steps:
+      - name: Checkout PR branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          # Personal token, so the push below triggers the checks again (pushes with GITHUB_TOKEN do not)
+          token: ${{ secrets.WORKFLOW_HELM_CHART_BUMP_GITHUB_PAT }}
+
+      - name: Update API specs to the Open Zaak version in docker-compose.yml
+        run: scripts/update-api-specs.sh
+
+      - name: Commit and push changed specs
+        run: |
+          if git diff --quiet -- resources/api-specs; then
+            echo "API specs already match docker-compose.yml"
+            exit 0
+          fi
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -am "chore: update API specs to the Open Zaak version in docker-compose.yml"
+          git push

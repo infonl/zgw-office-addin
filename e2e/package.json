@@ -11,8 +11,8 @@
     "prettier": "prettier --check '**/*.{ts,html}'"
   },
   "devDependencies": {
-    "@playwright/test": "1.62.1",
-    "serve": "14.2.6",
+    "@playwright/test": "1.65.1",
+    "serve": "14.2.8",
     "typescript": "6.0.3"
   }
 }
