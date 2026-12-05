@@ -29,7 +29,7 @@
   "description": "",
   "dependencies": {
     "dotenv": "18.0.10",
-    "fastify": "5.12.6",
+    "fastify": "5.12.8",
     "jsonwebtoken": "9.0.3"
   },
   "devDependencies": {
