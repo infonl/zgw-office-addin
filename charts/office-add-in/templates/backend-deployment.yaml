@@ -52,8 +52,8 @@ spec:
             - name: JWT_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "office-add-in.backend.secretName" . }}
-                  key: {{ .Values.backend.existingSecretKeys.jwtSecret }}
+                  name: {{ include "office-add-in.backend.secretName" . | quote }}
+                  key: {{ .Values.backend.existingSecretKeys.jwtSecret | quote }}
             - name: API_BASE_URL
               value: {{ .Values.backend.zgwApis.url | required "backend.zgwApis.url is required" | quote }}
             - name: FRONTEND_URL
@@ -65,8 +65,8 @@ spec:
             - name: MSAL_SECRET
               valueFrom:
                 secretKeyRef:
-                  name: {{ include "office-add-in.backend.secretName" . }}
-                  key: {{ .Values.backend.existingSecretKeys.msalSecret }}
+                  name: {{ include "office-add-in.backend.secretName" . | quote }}
+                  key: {{ .Values.backend.existingSecretKeys.msalSecret | quote }}
             - name: MAX_BODY_SIZE
               value: {{ .Values.frontend.maxBodySize | default "80M" | quote }}
           livenessProbe:
