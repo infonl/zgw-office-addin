@@ -13,4 +13,5 @@ process.env.CERT_PATH = "/tmp/cert";
 process.env.CA_CERT_PATH = "/tmp/ca-cert";
 process.env.PORT = "3000";
 process.env.MSAL_CLIENT_ID = "test-client-id";
-process.env.MSAL_AUTHORITY = "https://login.microsoftonline.com/test-tenant";
+process.env.MSAL_AUTHORITY =
+  "https://login.microsoftonline.com/33333333-3333-3333-3333-333333333333";

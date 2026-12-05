@@ -19,6 +19,7 @@ const tenantId = "11111111-1111-1111-1111-111111111111";
 const clientId = "22222222-2222-2222-2222-222222222222";
 const issuerV2 = `https://login.microsoftonline.com/${tenantId}/v2.0`;
 const issuerV1 = `https://sts.windows.net/${tenantId}/`;
+const applicationIdUri = `api://addin.example.com/${clientId}`;
 const kid = "test-key";
 
 const b64url = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
@@ -34,7 +35,12 @@ describe("TokenService", () => {
     privateKey = pair.privateKey;
     otherPrivateKey = (await generateKeyPair("RS256")).privateKey;
     jwks = { keys: [{ ...(await exportJWK(pair.publicKey)), kid, alg: "RS256", use: "sig" }] };
-    service = new TokenService({ tenantId, clientId, keys: createLocalJWKSet(jwks) });
+    service = new TokenService({
+      tenantId,
+      clientId,
+      applicationIdUri,
+      keys: createLocalJWKSet(jwks),
+    });
   });
 
   const sign = (
@@ -102,6 +108,11 @@ describe("TokenService", () => {
     await expect(service.getTokenInfo(`Bearer ${otherApp}`)).rejects.toThrow(Unauthorized);
   });
 
+  it("throws Unauthorized for another application ID URI that ends with the client ID", async () => {
+    const token = await sign({}, { audience: `api://other.example.com/${clientId}` });
+    await expect(service.getTokenInfo(`Bearer ${token}`)).rejects.toThrow(Unauthorized);
+  });
+
   it("throws Unauthorized for an expired token", async () => {
     const token = await sign({}, { expiresIn: "-5 minutes" });
     await expect(service.getTokenInfo(`Bearer ${token}`)).rejects.toThrow(Unauthorized);
@@ -140,10 +151,7 @@ describe("TokenService", () => {
   });
 
   it("returns the user info for a valid v1 token with the application ID URI as audience", async () => {
-    const token = await sign(
-      {},
-      { issuer: issuerV1, audience: `api://addin.example.com/${clientId}` },
-    );
+    const token = await sign({}, { issuer: issuerV1, audience: applicationIdUri });
     await expect(service.getTokenInfo(`Bearer ${token}`)).resolves.toMatchObject({
       preferredUsername: "user@example.com",
       name: "User",
@@ -168,6 +176,54 @@ describe("TokenService", () => {
       expect(() =>
         TokenService.fromMsalConfig({ clientId, authority: "https://login.microsoftonline.com/" }),
       ).toThrow();
+    });
+
+    it.each(["contoso.onmicrosoft.com", "common", "organizations"])(
+      "throws if the authority holds %s instead of a tenant ID",
+      (tenant) => {
+        expect(() =>
+          TokenService.fromMsalConfig({
+            clientId,
+            authority: `https://login.microsoftonline.com/${tenant}`,
+          }),
+        ).toThrow(/tenant ID/);
+      },
+    );
+
+    it.each([
+      ["https://addin.example.com", `api://addin.example.com/${clientId}`],
+      ["https://addin.example.com/", `api://addin.example.com/${clientId}`],
+      ["https://localhost:3000", `api://localhost:3000/${clientId}`],
+      ["https://example.com/office-addin", `api://example.com/office-addin/${clientId}`],
+    ])("accepts the application ID URI derived from frontend URL %s", async (frontendUrl, uri) => {
+      const fromConfig = TokenService.fromMsalConfig({
+        clientId,
+        authority: `https://login.microsoftonline.com/${tenantId}`,
+        frontendUrl,
+        testJwks: JSON.stringify(jwks),
+      });
+
+      const token = await sign({}, { issuer: issuerV1, audience: uri });
+      await expect(fromConfig.getTokenInfo(`Bearer ${token}`)).resolves.toMatchObject({
+        preferredUsername: "user@example.com",
+      });
+      const other = await sign(
+        {},
+        { issuer: issuerV1, audience: `api://other.example.com/${clientId}` },
+      );
+      await expect(fromConfig.getTokenInfo(`Bearer ${other}`)).rejects.toThrow(Unauthorized);
+    });
+
+    it("accepts only the bare client ID as audience when no frontend URL is configured", async () => {
+      const fromConfig = TokenService.fromMsalConfig({
+        clientId,
+        authority: `https://login.microsoftonline.com/${tenantId}`,
+        testJwks: JSON.stringify(jwks),
+      });
+
+      await expect(fromConfig.getTokenInfo(`Bearer ${await sign()}`)).resolves.toBeDefined();
+      const v1 = await sign({}, { issuer: issuerV1, audience: applicationIdUri });
+      await expect(fromConfig.getTokenInfo(`Bearer ${v1}`)).rejects.toThrow(Unauthorized);
     });
   });
 });
