@@ -18,6 +18,8 @@ import * as path from "path";
 export interface OfficeMockOptions {
   /** Override the filename returned by getFilePropertiesAsync. Defaults to "test-document.pdf". */
   fileName?: string;
+  /** Extra bytes appended to the PDF, to test uploads larger than the fixture. Defaults to 0. */
+  paddingBytes?: number;
 }
 
 export function officeMockScript(jwt: string, options: OfficeMockOptions = {}): string {
@@ -27,7 +29,9 @@ export function officeMockScript(jwt: string, options: OfficeMockOptions = {}): 
 
   return `
     (function () {
-      const pdfBytes = new Uint8Array(${JSON.stringify(pdfBytes)});
+      const pdfFixture = new Uint8Array(${JSON.stringify(pdfBytes)});
+      const pdfBytes = new Uint8Array(pdfFixture.length + ${options.paddingBytes ?? 0});
+      pdfBytes.set(pdfFixture);
 
       window.Office = {
         onReady: function (cb) {

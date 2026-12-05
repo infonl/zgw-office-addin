@@ -69,6 +69,8 @@ server {
     }
 
     location /proxy/ {
+        # Documents are uploaded base64-encoded in the JSON body; nginx's default is 1 MiB
+        client_max_body_size __MAX_BODY_SIZE__;
         proxy_pass __BACKEND_URL__/;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;

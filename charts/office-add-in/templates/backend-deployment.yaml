@@ -55,6 +55,8 @@ spec:
               value: "https://login.microsoftonline.com/{{ .Values.common.msalTenantId | required "common.msalTenantId is required" }}"
             - name: MSAL_SECRET
               value: {{ .Values.backend.msalSecret | required "backend.msalSecret is required" | quote }}
+            - name: MAX_BODY_SIZE
+              value: {{ .Values.frontend.maxBodySize | default "80M" | quote }}
           livenessProbe:
             httpGet:
               path: /health

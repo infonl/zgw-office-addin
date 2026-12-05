@@ -49,7 +49,8 @@
         },
         "maxBodySize": {
           "type": "string",
-          "description": "Maximum content body size (e.g. for attachments)",
+          "description": "Maximum request body size for uploads, in nginx notation (e.g. 80M). Applies to both the frontend proxy and the backend; documents are sent base64-encoded, so allow about 4/3 of the largest file size",
+          "pattern": "^[0-9]+[kKmMgG]?$",
           "examples": ["80M", "100M"]
         },
         "resources": {
