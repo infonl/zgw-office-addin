@@ -41,6 +41,8 @@ frontend:
   # -- Pod security context for the frontend deployment
   podSecurityContext:
     fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
   # -- Security context for the frontend container
   securityContext:
     allowPrivilegeEscalation: false
@@ -99,6 +101,8 @@ backend:
   # -- Pod security context for the backend deployment
   podSecurityContext:
     fsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
   # -- Security context for the backend container
   securityContext:
     allowPrivilegeEscalation: false
