@@ -13,7 +13,7 @@ import path from "path";
  * of test-signing-key.pem. That key is for e2e tests only and is trusted nowhere else.
  */
 const E2E_CLIENT_ID = "e2e-client-id";
-const E2E_TENANT_ID = "e2e";
+const E2E_TENANT_ID = "e2e00000-0000-0000-0000-000000000000";
 const E2E_KEY_ID = "e2e-test-key";
 
 const privateKey = createPrivateKey(readFileSync(path.join(__dirname, "test-signing-key.pem")));
