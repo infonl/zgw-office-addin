@@ -1,0 +1,2 @@
+# Chart unit tests (helm-unittest), not part of the package
+tests/
