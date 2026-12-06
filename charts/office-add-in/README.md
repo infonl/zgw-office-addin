@@ -30,11 +30,13 @@ The Github workflow will perform helm-linting and will bump the version if neede
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | backend.affinity | object | `{}` | Affinity rules for the backend deployment |
+| backend.existingSecret | string | `""` | Name of an existing Secret with the ZGW API secret and the MSAL client secret. When empty, the chart creates a Secret from zgwApis.secret and msalSecret. |
+| backend.existingSecretKeys | object | `{"jwtSecret":"jwt-secret","msalSecret":"msal-secret"}` | Keys in the Secret (existing or created by the chart) for each secret |
 | backend.image.pullPolicy | string | `"IfNotPresent"` |  |
 | backend.image.repository | string | `"ghcr.io/infonl/zgw-office-addin-backend"` |  |
 | backend.image.tag | string | `"0.12.0@sha256:886c4616c7cb88769013c8b96d72fbde8b6db6c8947e49e83cd2d2d538175bca"` |  |
 | backend.imagePullSecrets | list | `[]` | Image pull secrets for the backend deployment |
-| backend.msalSecret | string | `""` | Client secret for MSAL authentication towards Azure AD |
+| backend.msalSecret | string | `""` | Client secret for MSAL authentication towards Azure AD. Ignored when existingSecret is set. |
 | backend.nodeSelector | object | `{}` | Node selector for the backend deployment |
 | backend.podAnnotations | object | `{}` | Pod annotations for the backend deployment |
 | backend.podLabels | object | `{}` | Extra pod labels for the backend pod (merged over common.podLabels) |
@@ -46,6 +48,7 @@ The Github workflow will perform helm-linting and will bump the version if neede
 | backend.tolerations | list | `[]` | Tolerations for the backend deployment |
 | backend.topologySpreadConstraints | list | `[{"labelSelector":{"matchLabels":{"app.kubernetes.io/instance":"RELEASE-NAME","app.kubernetes.io/name":"backend"}},"maxSkew":1,"topologyKey":"kubernetes.io/hostname","whenUnsatisfiable":"DoNotSchedule"}]` | Topology spread constraints for the backend deployment app.kubernetes.io/instance will be dynamically set to the Helm release name at deployment time. |
 | backend.zgwApis | object | `{"secret":"","url":"http://localhost:8020"}` | ZGW API configuration for integration with the ZGW APIs provider (OpenZaak) |
+| backend.zgwApis.secret | string | `""` | Secret that signs the backend's ZGW API tokens. Ignored when existingSecret is set. |
 | common.appEnv | string | `"production"` | Application environment, where production and local have special meaning. Other values will be used as-is in the add-in manifest and can be used to differentiate between different non-production environments (e.g. Acc, Test) |
 | common.frontendUrl | string | `"https://localhost:3000"` | The frontend public URL where the manifest files and static js file are served. Must use https, Office does not load add-ins over http. |
 | common.msalClientId | string | `""` | MS Azure Client ID assigned to the Office Add-in application |

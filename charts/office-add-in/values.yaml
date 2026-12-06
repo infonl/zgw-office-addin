@@ -80,12 +80,20 @@ backend:
   service:
     type: ClusterIP
     port: 3003
-  # -- Client secret for MSAL authentication towards Azure AD
+  # -- Client secret for MSAL authentication towards Azure AD. Ignored when existingSecret is set.
   msalSecret: ""
   # -- ZGW API configuration for integration with the ZGW APIs provider (OpenZaak)
   zgwApis:
     url: "http://localhost:8020"
+    # -- Secret that signs the backend's ZGW API tokens. Ignored when existingSecret is set.
     secret: ""
+  # -- Name of an existing Secret with the ZGW API secret and the MSAL client secret. When empty, the chart creates
+  # a Secret from zgwApis.secret and msalSecret.
+  existingSecret: ""
+  # -- Keys in the Secret (existing or created by the chart) for each secret
+  existingSecretKeys:
+    jwtSecret: jwt-secret
+    msalSecret: msal-secret
   # -- Resource limits and requests for the backend container
   resources:
     limits:
