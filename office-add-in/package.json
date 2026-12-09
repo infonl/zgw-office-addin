@@ -59,7 +59,7 @@
     "jwt-decode": "4.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-hook-form": "7.92.0",
+    "react-hook-form": "7.93.0",
     "regenerator-runtime": "0.14.1"
   },
   "devDependencies": {
