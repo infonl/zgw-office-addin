@@ -74,9 +74,11 @@ test.describe("document-upload", () => {
 
     await taskpane.getByRole("button", { name: "Document koppelen" }).click();
 
-    // Backend returns 400 / FileNotSupported — the UI should show an error
+    // Backend returns 400 / FileNotSupported — the UI should show its message in a toast.
+    // Match the whole text: Fluent's aria-live region repeats the toast text inside a longer string,
+    // so a partial match can find two elements and fail in strict mode.
     await expect(
-      taskpane.getByText(/niet ondersteund|not supported|FileNotSupported/i),
+      taskpane.getByText("Bestand wordt niet ondersteund: test-document.xyz", { exact: true }),
     ).toBeVisible({ timeout: 15_000 });
   });
 
