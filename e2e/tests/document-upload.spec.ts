@@ -41,8 +41,9 @@ test.describe("document-upload", () => {
   test("upload document over 1 MiB to zaak shows success confirmation", async ({
     openWithMock,
   }) => {
-    // 2 MiB becomes ~2.7 MiB base64 in the JSON body: above the 1 MiB defaults of nginx and Fastify
-    const taskpane = await openWithMock({ paddingBytes: 2 * 1024 * 1024 });
+    // 1.5 MiB becomes ~2.1 MB base64 in the JSON body: above the 1 MiB defaults of nginx and Fastify,
+    // but below the 2.5 MB request limit that Open Zaak 1.31 (Django's DATA_UPLOAD_MAX_MEMORY_SIZE) enforces
+    const taskpane = await openWithMock({ paddingBytes: 1.5 * 1024 * 1024 });
 
     await findZaak(taskpane);
     await expect(taskpane.getByText("Documentgegevens", { exact: true })).toBeVisible();
