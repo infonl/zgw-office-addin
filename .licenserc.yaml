@@ -40,4 +40,6 @@ header:
     - "**/entrypoint.sh"
     # Copies of the Open Zaak API specs (Dimpact, EUPL), written by scripts/update-api-specs.sh; their header names the source
     - "resources/api-specs"
+    # PEM files have no comment syntax for a license header; this key only signs e2e test tokens
+    - "e2e/fixtures/test-signing-key.pem"
   comment: on-failure

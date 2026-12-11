@@ -16,16 +16,19 @@ services:
   zgw-office-addin-frontend:
     environment:
       - MSAL_CLIENT_ID=e2e-client-id
-      - MSAL_AUTHORITY=https://login.microsoftonline.com/e2e
+      - MSAL_AUTHORITY=https://login.microsoftonline.com/e2e00000-0000-0000-0000-000000000000
       - MSAL_REDIRECT_URI=https://localhost:3000
       - MSAL_SCOPES=api://localhost:3000/e2e-client-id/access_as_user
 
-  # backend waits for seed data; MSAL vars are unused (backend only decodes JWT)
+  # backend waits for seed data. Tokens are verified against AUTH_TEST_JWKS (public half of
+  # e2e/fixtures/test-signing-key.pem) instead of Entra ID; MSAL_CLIENT_ID / MSAL_AUTHORITY set
+  # the expected audience and issuer, see e2e/fixtures/auth.ts.
   zgw-office-addin-backend:
     environment:
       - APP_ENV=e2e
       - API_BASE_URL=http://openzaak.local:8000
       - FRONTEND_URL=https://localhost:3000
       - MSAL_CLIENT_ID=e2e-client-id
-      - MSAL_AUTHORITY=https://login.microsoftonline.com/e2e
+      - MSAL_AUTHORITY=https://login.microsoftonline.com/e2e00000-0000-0000-0000-000000000000
       - MSAL_SECRET=e2e-secret
+      - 'AUTH_TEST_JWKS={"keys":[{"kty":"RSA","n":"yAxmAnV8C6teK_3Ba9SerHri_4ur4-97JgB1WRdP-Sgngl6D9TP63gyW7J_Ynn64UaKqA9xezC8lTMPeTyHOfKKobBdUj02_WcONkOqaIZwWRKnTv5nlWql2ls6bp-ZJC0ENF6kVZAKO-tuhYJiPsvUtzOcCWxKLi3pC2NJYJdLOMc4CrQhO0SU2pAWJQTU93D1ctZOQriJY1SRGc4MZ85Y4otOam_ykFEokpK7B4WXzz0fkdIMUgZmZ1VJhCn4RxKujGdMVN7Sw-QpTZlmtCKymdgJgFcH6DEx2ZJDmU_IqooAa6zKwRH6RaXw5BrnjzUfCi59cRzsBDWBpL78ADQ","e":"AQAB","kid":"e2e-test-key","alg":"RS256","use":"sig"}]}'

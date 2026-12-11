@@ -7,8 +7,8 @@ import { LoggerService } from "./LoggerService";
 
 const msalConfig = {
   auth: {
-    clientId: process.env.MSAL_CLIENT_ID!,
-    authority: process.env.MSAL_AUTHORITY!,
+    clientId: process.env.MSAL_CLIENT_ID,
+    authority: process.env.MSAL_AUTHORITY,
     clientSecret: process.env.MSAL_SECRET!,
   },
 };
