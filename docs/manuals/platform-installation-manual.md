@@ -41,6 +41,11 @@ dezelfde grootte toestaan; ingress-nginx staat standaard maar 1 MB toe, stel daa
 `nginx.ingress.kubernetes.io/proxy-body-size: 80m` in. Gaat het verkeer van de backend naar Open Zaak ook via een
 ingress, dan geldt daar hetzelfde.
 
+Let op: Open Zaak 1.31 (PodiumD 4.11) weigert verzoeken groter dan 2,5 MB met de melding `RequestDataTooBig`. Dat is
+de standaardwaarde van Django's `DATA_UPLOAD_MAX_MEMORY_SIZE`, en die is niet via een omgevingsvariabele aan te passen.
+Met Open Zaak 1.31 kunnen daardoor alleen documenten tot ongeveer 1,8 MB worden gekoppeld, ongeacht
+`frontend.maxBodySize`.
+
 ### Helm chart en values
 De definitie van de Helm chart is te vinden in de `charts/office-add-in` directory van de repository, daar staat ook
 een [README.md](../../charts/office-add-in/README.md) bestand met meer informatie over de installatie en configuratie 
