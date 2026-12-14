@@ -41,13 +41,11 @@ export class TokenService {
   /**
    * Builds a TokenService from MSAL settings. The tenant's public signing keys are fetched
    * from Entra ID, unless `testJwks` (a JWKS JSON document) is given, which is meant for e2e tests only.
-   * The application ID URI is derived from `frontendUrl` the same way the frontend builds its scope:
-   * `https://<host>[/<path>]` becomes `api://<host>[/<path>]/<clientId>`.
    */
   public static fromMsalConfig(options: {
     clientId: string;
     authority: string;
-    frontendUrl?: string;
+    applicationIdUri?: string;
     testJwks?: string;
   }): TokenService {
     const tenantId = new URL(options.authority).pathname.split("/").filter(Boolean)[0];
@@ -63,11 +61,12 @@ export class TokenService {
           new URL(`https://login.microsoftonline.com/${tenantId}/discovery/v2.0/keys`),
         );
 
-    const applicationIdUri = options.frontendUrl
-      ? `api://${options.frontendUrl.replace(/^https?:\/\//, "").replace(/\/+$/, "")}/${options.clientId}`
-      : undefined;
-
-    return new TokenService({ tenantId, clientId: options.clientId, applicationIdUri, keys });
+    return new TokenService({
+      tenantId,
+      clientId: options.clientId,
+      applicationIdUri: options.applicationIdUri,
+      keys,
+    });
   }
 
   public async getTokenInfo(token?: string): Promise<TokenInfo> {

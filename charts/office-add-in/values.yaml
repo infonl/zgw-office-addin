@@ -8,6 +8,9 @@ common:
   msalTenantId: ""
   # -- MS Azure Client ID assigned to the Office Add-in application
   msalClientId: ""
+  # -- Application ID URI of the Office Add-in application (e.g. `api://addin.example.com/<client ID>`).
+  # The backend accepts tokens with this audience next to the bare client ID. When empty, only the client ID is accepted.
+  msalApplicationIdUri: ""
   # -- Extra pod labels applied to BOTH the frontend and backend pods. Useful for
   # observability: set e.g. `app` / `service_name` so the pods are attributed to
   # the add-in instead of the Helm release name in Grafana/Loki.

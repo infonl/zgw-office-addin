@@ -62,6 +62,10 @@ spec:
               value: {{ .Values.common.msalClientId | required "common.msalClientId is required" | quote }}
             - name: MSAL_AUTHORITY
               value: "https://login.microsoftonline.com/{{ .Values.common.msalTenantId | required "common.msalTenantId is required" }}"
+            {{- with .Values.common.msalApplicationIdUri }}
+            - name: MSAL_APPLICATION_ID_URI
+              value: {{ . | quote }}
+            {{- end }}
             - name: MSAL_SECRET
               valueFrom:
                 secretKeyRef:

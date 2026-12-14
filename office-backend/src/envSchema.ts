@@ -33,6 +33,8 @@ export const envSchema = z.object({
   MAX_BODY_SIZE: z.string().min(1).default("80M"),
   MSAL_CLIENT_ID: z.string().min(1),
   MSAL_AUTHORITY: z.string().url(),
+  // Application ID URI of the add-in app registration (api://<host>/<clientId>), accepted as token audience
+  MSAL_APPLICATION_ID_URI: z.string().min(1).optional(),
   // Inline JWKS to verify tokens against instead of Entra ID; e2e tests only, refused in production
   AUTH_TEST_JWKS: z.string().min(1).optional(),
 });
@@ -49,6 +51,7 @@ export const envServer = envSchema.safeParse({
   MAX_BODY_SIZE: process.env.MAX_BODY_SIZE,
   MSAL_CLIENT_ID: process.env.MSAL_CLIENT_ID,
   MSAL_AUTHORITY: process.env.MSAL_AUTHORITY,
+  MSAL_APPLICATION_ID_URI: process.env.MSAL_APPLICATION_ID_URI,
   AUTH_TEST_JWKS: process.env.AUTH_TEST_JWKS,
 });
 

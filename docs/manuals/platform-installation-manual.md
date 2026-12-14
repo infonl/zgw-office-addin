@@ -26,7 +26,7 @@ audience en geldigheid) en haalt daarvoor de publieke sleutels op bij `https://l
 moet die host dus kunnen bereiken; dat was al nodig voor het ophalen van Microsoft Graph tokens (OBO).
 Vul bij `common.msalTenantId` de tenant ID (een GUID) in, geen domeinnaam zoals `contoso.onmicrosoft.com`; met een
 domeinnaam start de backend niet. De backend accepteert alleen tokens met als audience de client ID of de Application
-ID URI `api://<host van common.frontendUrl>/<client ID>`.
+ID URI uit `common.msalApplicationIdUri` (bijvoorbeeld `api://<host van common.frontendUrl>/<client ID>`).
 
 ## Installatie van de ZGW Office Add-In
 

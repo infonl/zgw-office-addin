@@ -40,6 +40,7 @@ services:
       - FRONTEND_URL=https://localhost:3000
       - MSAL_CLIENT_ID=${MSAL_CLIENT_ID}
       - MSAL_AUTHORITY=${MSAL_AUTHORITY}
+      - MSAL_APPLICATION_ID_URI=api://localhost:3000/${MSAL_CLIENT_ID}
       - MSAL_SECRET=${MSAL_SECRET}
       - MAX_BODY_SIZE=20M
     healthcheck:

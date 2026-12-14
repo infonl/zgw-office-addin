@@ -190,20 +190,15 @@ describe("TokenService", () => {
       },
     );
 
-    it.each([
-      ["https://addin.example.com", `api://addin.example.com/${clientId}`],
-      ["https://addin.example.com/", `api://addin.example.com/${clientId}`],
-      ["https://localhost:3000", `api://localhost:3000/${clientId}`],
-      ["https://example.com/office-addin", `api://example.com/office-addin/${clientId}`],
-    ])("accepts the application ID URI derived from frontend URL %s", async (frontendUrl, uri) => {
+    it("accepts the configured application ID URI as audience", async () => {
       const fromConfig = TokenService.fromMsalConfig({
         clientId,
         authority: `https://login.microsoftonline.com/${tenantId}`,
-        frontendUrl,
+        applicationIdUri,
         testJwks: JSON.stringify(jwks),
       });
 
-      const token = await sign({}, { issuer: issuerV1, audience: uri });
+      const token = await sign({}, { issuer: issuerV1, audience: applicationIdUri });
       await expect(fromConfig.getTokenInfo(`Bearer ${token}`)).resolves.toMatchObject({
         preferredUsername: "user@example.com",
       });
@@ -214,7 +209,7 @@ describe("TokenService", () => {
       await expect(fromConfig.getTokenInfo(`Bearer ${other}`)).rejects.toThrow(Unauthorized);
     });
 
-    it("accepts only the bare client ID as audience when no frontend URL is configured", async () => {
+    it("accepts only the bare client ID as audience when no application ID URI is configured", async () => {
       const fromConfig = TokenService.fromMsalConfig({
         clientId,
         authority: `https://login.microsoftonline.com/${tenantId}`,

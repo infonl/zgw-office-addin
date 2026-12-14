@@ -78,7 +78,7 @@ const httpService = new HttpService();
 const tokenService = TokenService.fromMsalConfig({
   clientId: envServerSchema.MSAL_CLIENT_ID,
   authority: envServerSchema.MSAL_AUTHORITY,
-  frontendUrl: envServerSchema.FRONTEND_URL,
+  applicationIdUri: envServerSchema.MSAL_APPLICATION_ID_URI,
   testJwks: envServerSchema.AUTH_TEST_JWKS,
 });
 const zaakService = new ZaakService(httpService);
