@@ -29,7 +29,7 @@
   "description": "",
   "dependencies": {
     "dotenv": "18.0.10",
-    "fastify": "5.12.8",
+    "fastify": "5.12.9",
     "jsonwebtoken": "9.0.3"
   },
   "devDependencies": {
@@ -38,7 +38,7 @@
     "@types/connect": "3.4.38",
     "@types/jsonfile": "6.1.4",
     "@types/jsonwebtoken": "9.0.10",
-    "@types/node": "26.6.11",
+    "@types/node": "26.6.12",
     "@types/send": "1.2.1",
     "@types/serve-static": "2.2.0",
     "esbuild": "0.28.2",
@@ -47,6 +47,6 @@
     "ts-node": "10.9.2",
     "tsx": "4.23.15",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.74.0"
+    "typescript-eslint": "8.75.0"
   }
 }
