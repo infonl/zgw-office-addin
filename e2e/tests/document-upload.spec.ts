@@ -75,9 +75,9 @@ test.describe("document-upload", () => {
 
     await taskpane.getByRole("button", { name: "Document koppelen" }).click();
 
-    // Backend returns 400 / FileNotSupported — the UI should show an error
+    // Backend returns 400 / FileNotSupported — the UI should show its message in a toast.
     await expect(
-      taskpane.getByText(/niet ondersteund|not supported|FileNotSupported/i),
+      taskpane.getByText("Bestand wordt niet ondersteund: test-document.xyz", { exact: true }),
     ).toBeVisible({ timeout: 15_000 });
   });
 
