@@ -1,6 +1,6 @@
 # zgw-office-addin
 
-![Version: 0.0.95](https://img.shields.io/badge/Version-0.0.95-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.2.0](https://img.shields.io/badge/AppVersion-0.2.0-informational?style=flat-square)
+![Version: 0.0.96](https://img.shields.io/badge/Version-0.0.96-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.2.0](https://img.shields.io/badge/AppVersion-0.2.0-informational?style=flat-square)
 
 A Helm chart for deploying the zgw-office-addin (frontend and backend)
 
@@ -51,6 +51,7 @@ The Github workflow will perform helm-linting and will bump the version if neede
 | backend.zgwApis.secret | string | `""` | Secret that signs the backend's ZGW API tokens. Ignored when existingSecret is set. |
 | common.appEnv | string | `"production"` | Application environment, where production and local have special meaning. Other values will be used as-is in the add-in manifest and can be used to differentiate between different non-production environments (e.g. Acc, Test) |
 | common.frontendUrl | string | `"https://localhost:3000"` | The frontend public URL where the manifest files and static js file are served. Must use https, Office does not load add-ins over http. |
+| common.msalApplicationIdUri | string | `""` | Application ID URI of the Office Add-in application (e.g. `api://addin.example.com/<client ID>`). The backend accepts tokens with this audience next to the bare client ID. When empty, only the client ID is accepted. |
 | common.msalClientId | string | `""` | MS Azure Client ID assigned to the Office Add-in application |
 | common.msalTenantId | string | `""` | MS Azure Tenant ID of the Organization |
 | common.podLabels | object | `{}` | Extra pod labels applied to BOTH the frontend and backend pods. Useful for observability: set e.g. `app` / `service_name` so the pods are attributed to the add-in instead of the Helm release name in Grafana/Loki. |

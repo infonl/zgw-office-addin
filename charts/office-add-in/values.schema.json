@@ -28,6 +28,10 @@
           "type": "string",
           "description": "MS Azure Client ID assigned to the Office Add-in application"
         },
+        "msalApplicationIdUri": {
+          "type": "string",
+          "description": "Application ID URI of the Office Add-in application; accepted as token audience next to the client ID"
+        },
         "podLabels": {
           "$ref": "#/$defs/podLabels"
         }

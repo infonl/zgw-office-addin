@@ -18,7 +18,7 @@ export class ZaakController {
   public async getZaak(request: FastifyRequest<{ Params: ZaakParam }>, reply: FastifyReply) {
     const zaakIdentificatie = request.params.zaakIdentificatie;
     try {
-      const tokenInfo = this.tokenService.getTokenInfo(request.headers["authorization"]);
+      const tokenInfo = await this.tokenService.getTokenInfo(request.headers["authorization"]);
       const correlationId = request.headers["x-correlation-id"] as string | undefined;
       const response = await this.zaakService.getZaak(zaakIdentificatie, tokenInfo, correlationId);
       reply.status(200).send(response);
@@ -36,7 +36,7 @@ export class ZaakController {
   ) {
     const zaakIdentificatie = request.params.zaakIdentificatie;
     try {
-      const tokenInfo = this.tokenService.getTokenInfo(request.headers["authorization"]);
+      const tokenInfo = await this.tokenService.getTokenInfo(request.headers["authorization"]);
       const correlationId = request.headers["x-correlation-id"] as string | undefined;
       const data = await this.zaakService.addDocumentToZaak(
         zaakIdentificatie,
