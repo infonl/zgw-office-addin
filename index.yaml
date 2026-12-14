@@ -213,6 +213,16 @@ entries:
   zgw-office-addin:
   - apiVersion: v2
     appVersion: 0.2.0
+    created: "2026-12-14T21:09:58.477013056Z"
+    description: A Helm chart for deploying the zgw-office-addin (frontend and backend)
+    digest: e1d592b73899871b63cc9b20aeb17a9bee0bb1c3599271ea4a28a82b3a1e123b
+    name: zgw-office-addin
+    type: application
+    urls:
+    - https://github.com/infonl/zgw-office-addin/releases/download/zgw-office-addin-0.0.96/zgw-office-addin-0.0.96.tgz
+    version: 0.0.96
+  - apiVersion: v2
+    appVersion: 0.2.0
     created: "2026-12-06T01:35:58.775044856Z"
     description: A Helm chart for deploying the zgw-office-addin (frontend and backend)
     digest: 89642ff2c07a03028aa7af3fe67dfd22c69ad150e01787e692bd90b1870a8978
@@ -961,4 +971,4 @@ entries:
     urls:
     - https://github.com/infonl/zgw-office-addin/releases/download/zgw-office-addin-0.0.21/zgw-office-addin-0.0.21.tgz
     version: 0.0.21
-generated: "2026-12-06T01:35:58.775431913Z"
+generated: "2026-12-14T21:09:58.477251488Z"
