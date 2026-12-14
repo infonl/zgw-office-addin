@@ -56,7 +56,10 @@ const useStyles = makeStyles({
 });
 
 const zaakSearchSchema = zod.object({
-  zaaknummer: zod.string().startsWith("ZAAK-"),
+  zaaknummer: zod
+    .string()
+    .max(50)
+    .regex(/^[a-zA-Z0-9-]+$/),
 });
 
 type ZaakSearchSchema = zod.infer<typeof zaakSearchSchema>;

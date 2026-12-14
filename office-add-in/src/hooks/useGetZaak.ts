@@ -30,7 +30,7 @@ export function useGetZaak(zaaknummer: string | null) {
       const authorizationHeader = {
         Authorization: `Bearer ${token}`,
       };
-      return GET<Zaak>(`/zaken/${zaaknummer}`, authorizationHeader);
+      return GET<Zaak>(`/zaken/${encodeURIComponent(zaaknummer)}`, authorizationHeader);
     },
   });
 }
