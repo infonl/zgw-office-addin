@@ -4,7 +4,7 @@
  */
 
 import { ZrcType } from "../../../generated/zrc-generated-types";
-import { useQuery } from "@tanstack/react-query";
+import { skipToken, useQuery } from "@tanstack/react-query";
 import { useHttp } from "./useHttp";
 import { getToken } from "../utils/getAccessToken";
 
@@ -24,13 +24,14 @@ export function useGetZaak(zaaknummer: string | null) {
 
   return useQuery({
     queryKey: ["zaak", zaaknummer],
-    enabled: !!zaaknummer,
-    queryFn: async () => {
-      const token = await getToken();
-      const authorizationHeader = {
-        Authorization: `Bearer ${token}`,
-      };
-      return GET<Zaak>(`/zaken/${zaaknummer}`, authorizationHeader);
-    },
+    queryFn: zaaknummer
+      ? async () => {
+          const token = await getToken();
+          const authorizationHeader = {
+            Authorization: `Bearer ${token}`,
+          };
+          return GET<Zaak>(`/zaken/${encodeURIComponent(zaaknummer)}`, authorizationHeader);
+        }
+      : skipToken,
   });
 }
