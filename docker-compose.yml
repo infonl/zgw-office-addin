@@ -147,4 +147,4 @@ services:
         condition: service_healthy
 
   openzaak-redis:
-    image: redis:8.10.5@sha256:184618d4c643e37e052b8a9903bf90f183ff31bd0d3e47ca990a33e219362dd0
+    image: redis:8.12.2@sha256:f0f308ce3b9a22a57e11df9e8d7fdfc48daf4351c3ca3d2c017a2fb0e9df071a
