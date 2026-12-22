@@ -54,7 +54,7 @@ export function useAddDocumentToZaak(
       };
 
       return POST<SuccessData>(
-        `/zaken/${data.zaakidentificatie}/documenten`,
+        `/zaken/${encodeURIComponent(data.zaakidentificatie)}/documenten`,
         JSON.stringify(
           host === Office.HostType.Outlook
             ? { ...data }

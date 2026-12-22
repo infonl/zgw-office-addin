@@ -111,6 +111,16 @@ describe("useGetZaak", () => {
     expect(result.current.error).toBe(null);
   });
 
+  it("should URL-encode the zaaknummer", async () => {
+    mockGet.mockResolvedValueOnce(mockZaak);
+    renderHook(() => useGetZaak("OF 1/2?x"), {
+      wrapper: createWrapper,
+    });
+    await waitFor(() => {
+      expect(mockGet).toHaveBeenCalledWith("/zaken/OF%201%2F2%3Fx", expect.any(Object));
+    });
+  });
+
   it("should handle API errors", async () => {
     const apiError = new Error("API Error: 404 Not Found");
     mockGet.mockRejectedValueOnce(apiError);

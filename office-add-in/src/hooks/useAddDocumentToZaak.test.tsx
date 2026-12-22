@@ -92,6 +92,24 @@ describe("useAddDocumentToZaak", () => {
     );
   });
 
+  it("URL-encodes the zaakidentificatie", async () => {
+    mockPost.mockResolvedValueOnce({});
+    mockGetDocumentData.mockResolvedValueOnce("base64");
+    mockGetFileName.mockResolvedValueOnce("file.docx");
+
+    const { result } = renderHook(() => useAddDocumentToZaak(), { wrapper: createWrapper });
+
+    await act(async () => {
+      await result.current.mutateAsync({ ...baseData, zaakidentificatie: "OF 1/2?x" });
+    });
+
+    expect(mockPost).toHaveBeenCalledWith(
+      "/zaken/OF%201%2F2%3Fx/documenten",
+      expect.any(String),
+      expect.any(Object)
+    );
+  });
+
   it("in Word mode: adds inhoud and titel from office document", async () => {
     mockGetDocumentData.mockResolvedValueOnce("base64content");
     mockGetFileName.mockResolvedValueOnce("document.docx");
