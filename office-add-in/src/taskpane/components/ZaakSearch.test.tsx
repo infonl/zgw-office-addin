@@ -39,22 +39,52 @@ describe("ZaakSearch", () => {
       ).toBe(true);
     });
 
-    it("is disabled when the input does not start with ZAAK-", async () => {
+    it("is enabled when the input uses a prefix other than ZAAK-", async () => {
       render(<ZaakSearch />, { wrapper: createWrapper });
-      await act(async () => {
-        fireEvent.change(screen.getByLabelText("Zaaknummer"), {
-          target: { value: "2026-0000000001" },
-        });
+      fireEvent.change(screen.getByLabelText("Zaaknummer"), {
+        target: { value: "OF-2026-0000000001" },
       });
-      expect(
-        (screen.getByRole("button", { name: "Zaak zoeken" }) as HTMLButtonElement).disabled
-      ).toBe(true);
+      await waitFor(() => {
+        expect(
+          (screen.getByRole("button", { name: "Zaak zoeken" }) as HTMLButtonElement).disabled
+        ).toBe(false);
+      });
     });
 
-    it("is disabled when the input is only the prefix ZAAK without a dash", async () => {
+    it("is enabled when the input has no prefix", async () => {
+      render(<ZaakSearch />, { wrapper: createWrapper });
+      fireEvent.change(screen.getByLabelText("Zaaknummer"), {
+        target: { value: "2026-0000000001" },
+      });
+      await waitFor(() => {
+        expect(
+          (screen.getByRole("button", { name: "Zaak zoeken" }) as HTMLButtonElement).disabled
+        ).toBe(false);
+      });
+    });
+
+    it("is enabled when the input is 50 characters long", async () => {
+      render(<ZaakSearch />, { wrapper: createWrapper });
+      fireEvent.change(screen.getByLabelText("Zaaknummer"), {
+        target: { value: "A".repeat(50) },
+      });
+      await waitFor(() => {
+        expect(
+          (screen.getByRole("button", { name: "Zaak zoeken" }) as HTMLButtonElement).disabled
+        ).toBe(false);
+      });
+    });
+
+    it.each([
+      ["more than 50 characters", "A".repeat(51)],
+      ["a space", "ZAAK 2026"],
+      ["a slash", "ZAAK/2026"],
+      ["a dot", "ZAAK.2026"],
+      ["an underscore", "ZAAK_2026"],
+    ])("is disabled when the input contains %s", async (_, value) => {
       render(<ZaakSearch />, { wrapper: createWrapper });
       await act(async () => {
-        fireEvent.change(screen.getByLabelText("Zaaknummer"), { target: { value: "ZAAK" } });
+        fireEvent.change(screen.getByLabelText("Zaaknummer"), { target: { value } });
       });
       expect(
         (screen.getByRole("button", { name: "Zaak zoeken" }) as HTMLButtonElement).disabled
