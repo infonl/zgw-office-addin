@@ -99,7 +99,7 @@
     "typescript": "6.0.3",
     "webpack": "5.114.4",
     "webpack-cli": "7.3.4",
-    "webpack-dev-server": "6.3.0"
+    "webpack-dev-server": "6.4.1"
   },
   "browserslist": [
     "last 2 versions",
