@@ -33,6 +33,7 @@
     "jsonwebtoken": "9.0.3"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/body-parser": "2.2.0",
     "@types/bonjour": "3.5.13",
     "@types/connect": "3.4.38",
