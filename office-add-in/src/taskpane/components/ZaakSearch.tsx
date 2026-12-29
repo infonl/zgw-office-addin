@@ -158,9 +158,6 @@ function ZaakZoekNotifications() {
     );
   }
 
-  // eslint-disable-next-line no-warning-comments -- existing ticket reference, move it to the ticket and remove
-  // TODO https://dimpact.atlassian.net/browse/PZ-9218
-
   return null;
 }
 
