@@ -36,7 +36,7 @@ export function useAddDocumentToZaak(
         try {
           const sanitized = { ...data } as Record<string, unknown>;
           if (typeof sanitized.inhoud === "string") {
-            sanitized.inhoud = (sanitized.inhoud as string).substring(0, 200) + "...";
+            sanitized.inhoud = sanitized.inhoud.substring(0, 200) + "...";
           }
           DEBUG("[useAddDocumentToZaak] empty zaakidentificatie detected");
           DEBUG(

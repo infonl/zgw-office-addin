@@ -215,7 +215,7 @@ export function useOffice() {
       try {
         let fileContent: ArrayBuffer | string;
         const startTime = Date.now();
-        let graphId = doc.graphId;
+        const graphId = doc.graphId;
         if (attachment.id.startsWith("EmailItself-")) {
           if (!graphId) throw new Error("No Graph ID found for email");
           DEBUG("[EmailItself] Getting email as EML via Graph API for: " + attachment.name);

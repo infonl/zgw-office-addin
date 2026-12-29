@@ -10,9 +10,9 @@ import { tokens } from "@fluentui/react-components";
 import { addDocumentSchema } from "../../../../hooks/types";
 import { Schema } from "../hooks/useOutlookForm";
 
-interface DocumentIndicatorProps {
+type DocumentIndicatorProps = {
   index: number;
-}
+};
 
 export function DocumentIndicator({ index }: DocumentIndicatorProps) {
   const form = useFormContext<Schema>();

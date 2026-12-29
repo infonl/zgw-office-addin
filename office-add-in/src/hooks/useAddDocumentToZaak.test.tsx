@@ -22,7 +22,7 @@ vi.mock("./useHttp", () => ({
 
 const mockGetDocumentData = vi.fn();
 const mockGetFileName = vi.fn();
-let mockHost: Office.HostType = 0 as Office.HostType;
+let mockHost: Office.HostType = 0;
 vi.mock("./useOffice", () => ({
   useOffice: () => ({
     getDocumentData: mockGetDocumentData,
@@ -64,7 +64,7 @@ describe("useAddDocumentToZaak", () => {
     mockPost.mockReset();
     mockGetDocumentData.mockReset();
     mockGetFileName.mockReset();
-    mockHost = 0 as Office.HostType; // default to Word
+    mockHost = 0; // default to Word
   });
 
   it("returns a mutation result with idle initial status", () => {
@@ -128,7 +128,7 @@ describe("useAddDocumentToZaak", () => {
   });
 
   it("in Outlook mode: does not call getDocumentData or getFileName", async () => {
-    mockHost = 2 as Office.HostType; // Office.HostType.Outlook
+    mockHost = 2; // Office.HostType.Outlook
     mockPost.mockResolvedValueOnce({});
 
     const { result } = renderHook(() => useAddDocumentToZaak(), { wrapper: createWrapper });

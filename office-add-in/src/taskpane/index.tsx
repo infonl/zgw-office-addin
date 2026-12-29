@@ -30,6 +30,7 @@ Office.onReady(async (info) => {
 if ((module as any).hot) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   (module as any).hot.accept("./components/App", () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- webpack HMR reloads the module synchronously
     const NextApp = require("./components/App").default;
     root?.render(<NextApp />);
   });
