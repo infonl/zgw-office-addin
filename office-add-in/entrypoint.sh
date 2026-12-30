@@ -175,6 +175,23 @@ MAX_BODY_SIZE="${MAX_BODY_SIZE:-80M}"
 echo "Setting maximum upload size to $MAX_BODY_SIZE."
 sed -i -e "s|__MAX_BODY_SIZE__|$MAX_BODY_SIZE|g" "$NGINX_CONFIG_FILE"
 
+# Hosts other than this one that may frame the add-in pages (CSP frame-ancestors). Microsoft does
+# not publish a fixed list of the Office hosts that frame add-ins; the default covers Office on the
+# web, Outlook on the web and the desktop apps.
+DEFAULT_FRAME_ANCESTORS="https://*.officeapps.live.com https://*.office.com https://*.office365.com https://*.cloud.microsoft https://*.sharepoint.com"
+FRAME_ANCESTORS="${FRAME_ANCESTORS:-$DEFAULT_FRAME_ANCESTORS}"
+# The value ends up inside a quoted nginx header and a sed replacement, so only allow
+# the characters a CSP host source list needs.
+if ! printf '%s' "$FRAME_ANCESTORS" | grep -Eq "^[A-Za-z0-9:/.*' _-]+$"; then
+  echo "Error: FRAME_ANCESTORS '$FRAME_ANCESTORS' contains characters that are not allowed in a list of hosts." >&2
+  exit 1
+fi
+SECURITY_HEADERS_FILE="$(dirname "$NGINX_CONFIG_FILE")/security-headers.inc"
+echo "Allowing the add-in to be framed by: $FRAME_ANCESTORS."
+echo "Creating security headers file at '$SECURITY_HEADERS_FILE'."
+sed "s|__FRAME_ANCESTORS__|$FRAME_ANCESTORS|g" "$NGINX_TEMPLATES_DIR/security-headers.template" > "$SECURITY_HEADERS_FILE"
+sed -i -e "s|__SECURITY_HEADERS_FILE__|$SECURITY_HEADERS_FILE|g" "$NGINX_CONFIG_FILE"
+
 ###
 # Create a static metrics.txt file to expose the current version of the application for prometheus scraping.
 cat <<EOF > "$NGINX_PUBLIC_HTML/metrics.txt"

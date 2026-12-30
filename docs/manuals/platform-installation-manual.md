@@ -53,6 +53,18 @@ de standaardwaarde van Django's `DATA_UPLOAD_MAX_MEMORY_SIZE`, en die is niet vi
 Met Open Zaak 1.31 kunnen daardoor alleen documenten tot ongeveer 1,8 MB worden gekoppeld, ongeacht
 `frontend.maxBodySize`.
 
+### Security headers en framing
+De frontend stuurt op alle pagina's, ook de taskpane, de security headers `Content-Security-Policy`
+(`frame-ancestors`), `Referrer-Policy`, `Permissions-Policy`, `X-Content-Type-Options` en
+`Strict-Transport-Security`. Office laadt de add-in in een frame; `frame-ancestors` zorgt dat alleen de add-in zelf
+en de Office-hosts dat mogen, zodat een andere site de add-in niet kan framen (clickjacking). `X-Frame-Options` wordt
+bewust niet gestuurd, omdat Office op het web de add-in dan niet kan laden.
+
+`frontend.frameAncestors` (omgevingsvariabele `FRAME_ANCESTORS`) bepaalt welke hosts de add-in mogen framen. De
+standaardwaarde dekt Word, Excel en Outlook op het web en in de desktop-apps; pas deze alleen aan als Office de add-in
+vanaf een andere host laadt. Een ingress vóór de add-in hoeft deze headers niet meer zelf toe te voegen, en mag geen
+`X-Frame-Options` toevoegen.
+
 ### Helm chart en values
 De definitie van de Helm chart is te vinden in de `charts/office-add-in` directory van de repository, daar staat ook
 een [README.md](../../charts/office-add-in/README.md) bestand met meer informatie over de installatie en configuratie 

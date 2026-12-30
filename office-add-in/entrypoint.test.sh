@@ -110,6 +110,67 @@ else
   FAILURES=$((FAILURES + 1))
 fi
 
+# Security headers apply to every page, including the taskpane, and restrict framing via CSP
+echo
+echo "Security headers:"
+SECURITY_HEADERS_FILE="$TEST_DIR/security-headers.inc"
+expect_header() {
+  if grep -qF "add_header $1" "$SECURITY_HEADERS_FILE"; then
+    echo "PASS: security headers contain $1"
+  else
+    echo "FAIL: security headers do not contain $1" >&2
+    FAILURES=$((FAILURES + 1))
+  fi
+}
+expect_header "Content-Security-Policy \"frame-ancestors 'self' https://*.officeapps.live.com https://*.office.com https://*.office365.com https://*.cloud.microsoft https://*.sharepoint.com\" always;"
+expect_header "Referrer-Policy"
+expect_header "Permissions-Policy"
+expect_header "X-Content-Type-Options"
+expect_header "Strict-Transport-Security"
+for FORBIDDEN in "add_header X-Frame-Options" "add_header X-XSS-Protection" __FRAME_ANCESTORS__; do
+  if grep -qF "$FORBIDDEN" "$SECURITY_HEADERS_FILE" "$NGINX_CONFIG_FILE"; then
+    echo "FAIL: nginx config contains $FORBIDDEN" >&2
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "PASS: nginx config does not contain $FORBIDDEN"
+  fi
+done
+# The server level and each location that sets its own add_header lines (/health and /) include them
+INCLUDE_COUNT=$(grep -cF "include $SECURITY_HEADERS_FILE;" "$NGINX_CONFIG_FILE")
+if [ "$INCLUDE_COUNT" -eq 3 ] && ! grep -qF "__SECURITY_HEADERS_FILE__" "$NGINX_CONFIG_FILE"; then
+  echo "PASS: security headers are included at server level, in /health and in /"
+else
+  echo "FAIL: expected 3 includes of the security headers, found $INCLUDE_COUNT" >&2
+  FAILURES=$((FAILURES + 1))
+fi
+TASKPANE_LOCATION=$(awk '/    location \/ \{/,/^    \}/' "$NGINX_CONFIG_FILE")
+if echo "$TASKPANE_LOCATION" | grep -qF "include $SECURITY_HEADERS_FILE;"; then
+  echo "PASS: / (taskpane) includes the security headers"
+else
+  echo "FAIL: / (taskpane) does not include the security headers" >&2
+  FAILURES=$((FAILURES + 1))
+fi
+
+# FRAME_ANCESTORS overrides the allowed frame hosts and rejects values that could break the config
+CASE_DIR="$TEST_DIR/frame-ancestors"
+mkdir -p "$CASE_DIR"
+cp "$MANIFEST_OFFICE_FILE" "$MANIFEST_OUTLOOK_FILE" "$CASE_DIR/"
+if FRAME_ANCESTORS="https://*.office.com http://localhost:4000" NGINX_PUBLIC_HTML="$CASE_DIR" \
+  NGINX_CONFIG_FILE="$CASE_DIR/test.conf" LOG_DIR="$CASE_DIR" ./entrypoint.sh > "$CASE_DIR/output.log" 2>&1 &&
+  grep -qF "frame-ancestors 'self' https://*.office.com http://localhost:4000\"" "$CASE_DIR/security-headers.inc"; then
+  echo "PASS: FRAME_ANCESTORS overrides the allowed frame hosts"
+else
+  echo "FAIL: FRAME_ANCESTORS does not override the allowed frame hosts" >&2
+  FAILURES=$((FAILURES + 1))
+fi
+if FRAME_ANCESTORS='https://example.com"; add_header X-Evil 1; #' NGINX_PUBLIC_HTML="$CASE_DIR" \
+  NGINX_CONFIG_FILE="$CASE_DIR/test.conf" LOG_DIR="$CASE_DIR" ./entrypoint.sh > "$CASE_DIR/output.log" 2>&1; then
+  echo "FAIL: entrypoint started with an invalid FRAME_ANCESTORS" >&2
+  FAILURES=$((FAILURES + 1))
+else
+  echo "PASS: entrypoint refuses an invalid FRAME_ANCESTORS"
+fi
+
 # Run the entrypoint against copies of both manifests, with the Outlook manifest modified by the
 # given sed expression ("-" leaves it out), and expect it to refuse to start with the given error
 # for the Outlook manifest. An optional fourth argument overrides FRONTEND_URL.

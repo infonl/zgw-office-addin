@@ -15,6 +15,7 @@ COPY ./dist/ /app/html/
 COPY --chmod=755 ./entrypoint.sh /docker-entrypoint.d/entrypoint.sh
 COPY ./nginx.conf.template /etc/nginx/
 COPY ./nginx.https.template /etc/nginx/
+COPY ./security-headers.template /etc/nginx/
 
 # Switch to UID > 10000 to avoid clashing with typical host UIDs (Snyk K8S-11)
 USER root
