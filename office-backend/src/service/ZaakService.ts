@@ -116,8 +116,9 @@ export class ZaakService {
 
     switch (extension) {
       case "doc":
-      case "docx":
         return "application/msword";
+      case "docx":
+        return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
       case "xls":
         return "application/vnd.ms-excel";
       case "xlsx":
