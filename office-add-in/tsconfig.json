@@ -3,7 +3,6 @@
   "compilerOptions": {
     "rootDir": "..",
     "types": ["office-js", "node"],
-    // Babel compiles each file on its own; tsc flags constructs that need cross-file type information
     "isolatedModules": true
   }
 }

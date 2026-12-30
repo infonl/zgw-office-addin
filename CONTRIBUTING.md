@@ -13,6 +13,12 @@ Please follow our [Code of Conduct](./CODE_OF_CONDUCT.md) when contributing.
 We use the following code and API conventions:
 - [REST API URI Naming Conventions and Best Practices](https://restfulapi.net/resource-naming/)
 
+### Lint rules not yet on
+
+Each `eslint.config.mjs` has lists of rules that the code does not pass yet (`rulesNotYetOn`, `testRulesNotYetOn`).
+These lists should only get shorter: do not add rules to them. To switch a rule on, fix its findings, remove it from
+the list and run `npm run check` from the repository root.
+
 ## License
 
 The license information for this project can be found in [LICENSE.md](LICENSE.md).

@@ -24,7 +24,6 @@ const testRulesNotYetOn = Object.fromEntries(
   [
     "@typescript-eslint/no-unsafe-assignment",
     "@typescript-eslint/require-await",
-    "no-restricted-syntax",
   ].map((rule) => [rule, "off"]),
 );
 
@@ -33,7 +32,7 @@ export default defineConfig(
     ignores: ["dist/**", "coverage/**"],
   },
   {
-    files: ["src/**/*.ts"],
+    files: ["src/**/*.ts", "test/**/*.ts"],
     extends: [
       js.configs.recommended,
       tseslint.configs.strictTypeChecked,
@@ -88,9 +87,15 @@ export default defineConfig(
     },
   },
   {
-    // envSchema.ts is where the environment is read. The other two do not read through it yet: move their settings
-    // into the schema, then remove them here.
-    files: ["src/envSchema.ts", "src/service/oboService.ts", "src/service/LoggerService.ts"],
+    // envSchema.ts is where the environment is read. oboService.ts and LoggerService.ts do not read through it yet:
+    // move their settings into the schema, then remove them here.
+    files: [
+      "src/envSchema.ts",
+      "src/service/oboService.ts",
+      "src/service/LoggerService.ts",
+      // Sets the environment variables the tests run with.
+      "test/env.setup.ts",
+    ],
     rules: { "no-restricted-properties": "off" },
   },
   {

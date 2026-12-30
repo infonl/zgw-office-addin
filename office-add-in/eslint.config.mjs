@@ -3,7 +3,8 @@
  * SPDX-License-Identifier: EUPL-1.2+
  */
 
-// Stays on ESLint 9: eslint-plugin-office-addins and eslint-plugin-jsx-a11y do not support ESLint 10 yet.
+// Stays on ESLint 9: eslint-plugin-jsx-a11y does not support ESLint 10 yet, and eslint-plugin-office-addins 5 (which
+// does) requires TypeScript 5. Upgrade when both allow it; renovate.json holds eslint below 10 here until then.
 import js from "@eslint/js";
 import tanstackQuery from "@tanstack/eslint-plugin-query";
 import jsxA11y from "eslint-plugin-jsx-a11y";

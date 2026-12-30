@@ -52,6 +52,14 @@
       "matchManagers": ["npm"]
     },
     {
+      "description": [
+        "The add-in stays on ESLint 9 until eslint-plugin-jsx-a11y supports ESLint 10 and eslint-plugin-office-addins supports TypeScript 6 (see office-add-in/eslint.config.mjs)"
+      ],
+      "matchFileNames": ["office-add-in/package.json"],
+      "matchPackageNames": ["eslint", "@eslint/js"],
+      "allowedVersions": "<10"
+    },
+    {
       "matchDatasources": [
         "docker"
       ],
