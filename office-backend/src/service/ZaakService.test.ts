@@ -324,7 +324,7 @@ describe("ZaakService", () => {
         JSON.stringify({
           ...documentBody,
           bronorganisatie: mockZaak.bronorganisatie,
-          formaat: "application/msword",
+          formaat: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
           taal: "dut",
           bestandsnaam: documentBody.titel,
           creatiedatum: "2025-01-15",
@@ -361,7 +361,10 @@ describe("ZaakService", () => {
 
     it.each([
       { extension: "doc", expectedFormat: "application/msword" },
-      { extension: "docx", expectedFormat: "application/msword" },
+      {
+        extension: "docx",
+        expectedFormat: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      },
       { extension: "xls", expectedFormat: "application/vnd.ms-excel" },
       {
         extension: "xlsx",
@@ -526,7 +529,9 @@ describe("ZaakService", () => {
 
       expect(mockHttpService.POST).toHaveBeenCalledWith(
         expect.any(String),
-        expect.stringContaining('"formaat":"application/msword"'),
+        expect.stringContaining(
+          '"formaat":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"',
+        ),
         mockUserInfo,
         POST_HEADERS,
       );
