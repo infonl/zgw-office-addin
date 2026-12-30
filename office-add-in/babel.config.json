@@ -8,6 +8,7 @@
         }
       }
     ],
-    "@babel/preset-typescript"
+    ["@babel/preset-react", { "runtime": "classic" }],
+    ["@babel/preset-typescript", { "onlyRemoveTypeImports": false }]
   ]
 }
