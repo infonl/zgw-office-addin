@@ -57,6 +57,11 @@
           "pattern": "^[0-9]+[kKmMgG]?$",
           "examples": ["80M", "100M"]
         },
+        "frameAncestors": {
+          "type": "string",
+          "description": "Hosts besides the add-in itself that may frame the add-in pages, as a space-separated CSP frame-ancestors source list. Defaults to the Office hosts; only change this when Office loads the add-in from a host that is not covered",
+          "pattern": "^[A-Za-z0-9:/.*' _-]+$"
+        },
         "resources": {
           "$ref": "#/$defs/resources"
         },
