@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 INFO.nl
+# SPDX-License-Identifier: EUPL-1.2+
+
+# Security headers, included at server level and in every location that sets its own add_header
+# lines. __FRAME_ANCESTORS__ is replaced by entrypoint.sh with the FRAME_ANCESTORS value.
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header Content-Security-Policy "frame-ancestors 'self' __FRAME_ANCESTORS__" always;
+add_header Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()" always;
