@@ -1,7 +1,7 @@
 {
   "private": true,
   "name": "zgw-office-addin",
-  "version": "0.9.364",
+  "version": "1.1.0",
   "license": "EUPL-1.2+",
   "repository": {
     "type": "git",
