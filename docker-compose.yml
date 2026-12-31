@@ -22,7 +22,7 @@ services:
     volumes:
       - ./office-add-in/ssl-certs:/etc/nginx/certs:ro
     healthcheck:
-      test: ["CMD-SHELL", "curl -f -k https://localhost:8443/health || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null --no-check-certificate https://127.0.0.1:8443/health || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 3
