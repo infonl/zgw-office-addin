@@ -135,13 +135,16 @@ module.exports = async (env, options) => {
             from: "manifest*.xml",
             to: "[name]" + "[ext]",
             transform(content) {
-              // Replace the version with the package.json version during build, prefixed with "1."
-              // because Office rejects manifest versions below 1.0 (0.9.364 becomes 1.0.9.364)
-              const packageJson = require("./package.json");
-              const version = packageJson.version || "0.0.0";
+              // Set the release version, which CI passes as APP_VERSION; local builds use the
+              // package.json version. Office only accepts numeric versions, so a suffix such as
+              // "-dev" is dropped.
+              const version = (process.env.APP_VERSION || require("./package.json").version).replace(
+                /-.*$/,
+                ""
+              );
               return content.toString().replace(
                   /<Version>.*?<\/Version>/,
-                  `<Version>1.${version}</Version>`
+                  `<Version>${version}</Version>`
               );
             },
           },

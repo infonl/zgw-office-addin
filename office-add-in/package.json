@@ -1,6 +1,6 @@
 {
   "name": "office-add-in",
-  "version": "0.9.364",
+  "version": "1.1.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/infonl/zgw-office-addin"

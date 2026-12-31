@@ -12,9 +12,11 @@ The manifest files serve as guides for Outlook and other Office applications on 
 
 ### Manifest version
 
-Office only accepts add-in versions of 1.0 or higher. The build therefore sets the `<Version>` in both manifests to the `package.json` version of the add-in, prefixed with `1.`: version `0.9.364` becomes manifest version `1.0.9.364`.
+The `<Version>` in both manifests is the release version (the git tag, e.g. `v1.1.0`), which is also used for the Docker image and the `app_version` metric. The release workflow passes it to the build as `APP_VERSION`; a local build uses the `package.json` version of the add-in. Office only accepts numeric versions, so a suffix is dropped: development build `1.2.0-dev` gets manifest version `1.2.0`.
 
-This manifest version differs from the release version (the git tag, e.g. `v0.11.0`), which is used for the Docker image and the `app_version` metric. At startup the frontend container logs both versions, and it refuses to start if a manifest is invalid, for example when the manifest version is lower than 1.0 or the frontend URL does not use https.
+Office only accepts add-in versions of 1.0 or higher. Release `v0.12.0` has manifest version `1.0.9.364`, because that release still prefixed the `package.json` version with `1.`.
+
+At startup the frontend container logs both versions, and it refuses to start if a manifest is invalid, for example when the manifest version is lower than 1.0 or the frontend URL does not use https.
 
 ## Retrieve the manifest files
 
