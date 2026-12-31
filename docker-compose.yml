@@ -79,7 +79,7 @@ services:
       - ./scripts/docker-compose/open-zaak/openzaak-database-data:/var/lib/postgresql/data
 
   openzaak.local:
-    image: docker.io/openzaak/open-zaak:1.29.3@sha256:7ac22da287ac190a0e1c14849a370c433d3511678dcc8f3897007fd6de6dd4ac
+    image: docker.io/openzaak/open-zaak:1.32.0@sha256:78827f6d14c37d6f7d32b4956f3069a6492c57dda6428565d116d553fb67d89f
     platform: linux/amd64
     environment:
       - ALLOWED_HOSTS="*"
@@ -126,7 +126,7 @@ services:
         condition: service_started
 
   openzaak-init:
-    image: docker.io/openzaak/open-zaak:1.29.3@sha256:7ac22da287ac190a0e1c14849a370c433d3511678dcc8f3897007fd6de6dd4ac
+    image: docker.io/openzaak/open-zaak:1.32.0@sha256:78827f6d14c37d6f7d32b4956f3069a6492c57dda6428565d116d553fb67d89f
     platform: linux/amd64
     environment:
       - DB_HOST=openzaak-database
