@@ -38,7 +38,6 @@ async function acquireTokenOnBehalfOf(bootstrapToken: string): Promise<string | 
 }
 
 export async function exchangeBootstrapTokenForGraphToken(bootstrapToken: string): Promise<string> {
-  LoggerService.debug("config: ", msalConfig);
   const tokenOrError = await acquireTokenOnBehalfOf(bootstrapToken);
   if (tokenOrError instanceof Error) {
     LoggerService.error("MSAL OBO Error:", tokenOrError);
