@@ -24,7 +24,7 @@ const mockUseMutationState = (states: MockMutationState[] = []) => {
 
 const createMockDocument = (
   id: string,
-  selected: boolean = true,
+  selected = true,
   attachmentType: "item" | "file" = "file"
 ): DocumentSchema => {
   const baseDoc = {

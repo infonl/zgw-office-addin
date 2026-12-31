@@ -49,5 +49,5 @@ type Option = {
 type Props = SelectProps & {
   name: string;
   label?: string;
-  options: Array<Option>;
+  options: Option[];
 };

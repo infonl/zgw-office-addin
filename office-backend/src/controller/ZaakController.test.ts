@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: EUPL-1.2+
  */
 
+import { fromPartial } from "@total-typescript/shoehorn";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { ZaakController } from "./ZaakController";
 import { ZaakService } from "../service/ZaakService";
@@ -17,16 +18,16 @@ const mockTokenInfo = {
   uti: "fakeUti",
 };
 
-const mockReply = {
+const mockReply = fromPartial<FastifyReply>({
   status: vi.fn().mockReturnThis(),
   send: vi.fn().mockReturnThis(),
-} as unknown as FastifyReply;
+});
 
 function makeGetRequest(authorization?: string, zaakIdentificatie = "ZAAK-001") {
-  return {
+  return fromPartial<FastifyRequest<{ Params: ZaakParam }>>({
     headers: { authorization },
     params: { zaakIdentificatie },
-  } as unknown as FastifyRequest<{ Params: ZaakParam }>;
+  });
 }
 
 function makePostRequest(
@@ -34,11 +35,11 @@ function makePostRequest(
   zaakIdentificatie = "ZAAK-001",
   body: Record<string, unknown> = {},
 ) {
-  return {
+  return fromPartial<FastifyRequest<{ Params: ZaakParam; Body: Record<string, unknown> }>>({
     headers: { authorization },
     params: { zaakIdentificatie },
     body,
-  } as unknown as FastifyRequest<{ Params: ZaakParam; Body: Record<string, unknown> }>;
+  });
 }
 
 describe("ZaakController", () => {

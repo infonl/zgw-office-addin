@@ -163,20 +163,6 @@ export function useOffice() {
       } catch (error) {
         reject(error);
       }
-
-      // TODO: handle bigger files
-      // const currentSlice = state.currentSlice + 1;
-
-      // DEBUG("Processed slice", {
-      //   currentSlice,
-      //   sliceCount: state.file.sliceCount,
-      // });
-
-      // if (currentSlice < state.file.sliceCount) {
-      //   await getSlice({ ...state, currentSlice });
-      //   return;
-      // }
-      // await closeFile(state);
     });
   };
 
@@ -215,7 +201,7 @@ export function useOffice() {
       try {
         let fileContent: ArrayBuffer | string;
         const startTime = Date.now();
-        let graphId = doc.graphId;
+        const graphId = doc.graphId;
         if (attachment.id.startsWith("EmailItself-")) {
           if (!graphId) throw new Error("No Graph ID found for email");
           DEBUG("[EmailItself] Getting email as EML via Graph API for: " + attachment.name);
@@ -257,7 +243,7 @@ export function useOffice() {
           typeof fileContent === "string"
             ? new TextEncoder().encode(fileContent).length
             : fileContent.byteLength;
-        DEBUG(`📤 [${attachment.name}] [TODO] Upload to OpenZaak:`, {
+        DEBUG(`📤 [${attachment.name}] Upload to OpenZaak:`, {
           filename: attachment.name,
           contentType:
             attachment.contentType ||

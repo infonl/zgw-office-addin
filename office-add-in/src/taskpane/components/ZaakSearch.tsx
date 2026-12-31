@@ -158,8 +158,6 @@ function ZaakZoekNotifications() {
     );
   }
 
-  // TODO https://dimpact.atlassian.net/browse/PZ-9218
-
   return null;
 }
 

@@ -51,14 +51,14 @@ describe("ZaakService", () => {
       _url: string,
       _userInfo: { preferredUsername: string; name: string },
       _params?: Record<string, string>,
-      _headers: Record<string, string> = {},
+      _headers?: Record<string, string>,
     ) => ({}) as T;
 
     const defaultPost: HttpService["POST"] = async <T>(
       _url: string,
       _body: string,
       _userInfo: { preferredUsername: string; name: string },
-      _headers: Record<string, string> = {},
+      _headers?: Record<string, string>,
     ) => ({}) as T;
 
     mockHttpService = {
@@ -297,7 +297,7 @@ describe("ZaakService", () => {
           _url: string,
           _userInfo: { preferredUsername: string; name: string },
           _params?: Record<string, string>,
-          _headers: Record<string, string> = {},
+          _headers?: Record<string, string>,
         ) => Promise.resolve({ results: [mockZaak] } as T),
       );
     });
@@ -475,7 +475,7 @@ describe("ZaakService", () => {
           _url: string,
           _userInfo: unknown,
           _params?: unknown,
-          _headers: Record<string, string> = {},
+          _headers?: Record<string, string>,
         ) => Promise.resolve({ results: [mockZaak] } as T),
       );
       mockHttpService.POST.mockResolvedValue(mockInformatieobject);
@@ -505,7 +505,7 @@ describe("ZaakService", () => {
           _url: string,
           _userInfo: { preferredUsername: string; name: string },
           _params?: Record<string, string>,
-          _headers: Record<string, string> = {},
+          _headers?: Record<string, string>,
         ) => Promise.resolve({ results: [mockZaak] } as T),
       );
       mockHttpService.POST.mockImplementation(
@@ -513,7 +513,7 @@ describe("ZaakService", () => {
           _url: string,
           _body: string,
           _userInfo: { preferredUsername: string; name: string },
-          _headers: Record<string, string> = {},
+          _headers?: Record<string, string>,
         ) => Promise.resolve({ url: "test" } as T),
       );
     });

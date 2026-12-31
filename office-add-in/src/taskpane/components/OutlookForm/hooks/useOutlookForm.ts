@@ -174,8 +174,9 @@ export function useOutlookForm() {
 
       if (failed > 0) {
         ERROR(`Failed to upload ${failed} documents`);
-        const firstReason = mutationResults.find((r) => r.status === "rejected" && "reason" in r)
-          ?.reason as string | undefined;
+        const firstReason = mutationResults.find(
+          (r) => r.status === "rejected" && "reason" in r
+        )?.reason;
         showErrorToast(failed, selectedDocuments.length, firstReason);
         return { error: new Error(`Failed to upload ${failed} documents`) };
       }

@@ -11,12 +11,10 @@ import { getToken } from "../utils/getAccessToken";
 export type Zaak = Omit<ZrcType<"Zaak">, "zaakinformatieobjecten"> & {
   zaaktype: ZrcType<"ZaakType">;
   status: ZrcType<"Status">;
-  zaakinformatieobjecten: Array<
-    ZrcType<"ZaakInformatieObject"> & {
-      vertrouwelijkheidaanduiding: string;
-      omschrijving: string;
-    }
-  >;
+  zaakinformatieobjecten: (ZrcType<"ZaakInformatieObject"> & {
+    vertrouwelijkheidaanduiding: string;
+    omschrijving: string;
+  })[];
 };
 
 export function useGetZaak(zaaknummer: string | null) {

@@ -35,7 +35,7 @@ vi.mock("@fluentui/react-components", () => ({
       onChange={(e) => onChange(e, { checked: e.target.checked })}
       onBlur={onBlur}
       name={name}
-      aria-label={String(label)}
+      aria-label={label}
     />
   ),
   Field: ({

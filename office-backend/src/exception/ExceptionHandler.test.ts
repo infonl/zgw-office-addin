@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: EUPL-1.2+
  */
 
+import { fromPartial } from "@total-typescript/shoehorn";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { ExceptionHandler } from "./ExceptionHandler";
 import { FileNotSupported } from "./FileNotSupported";
@@ -10,10 +11,10 @@ import { LoggerService } from "../service/LoggerService";
 import { FastifyReply } from "fastify";
 
 describe("ExceptionHandler", () => {
-  const mockReply = {
+  const mockReply = fromPartial<FastifyReply>({
     status: vi.fn().mockReturnThis(),
     send: vi.fn().mockReturnThis(),
-  } as unknown as FastifyReply;
+  });
 
   beforeEach(() => {
     vi.clearAllMocks();
