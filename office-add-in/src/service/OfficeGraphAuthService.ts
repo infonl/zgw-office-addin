@@ -74,7 +74,7 @@ export class OfficeGraphAuthService implements GraphAuthService {
     const grantedScopesSet = new Set(
       payload.scp
         ?.split(" ")
-        .map((scopeName: string) => scopeName.trim())
+        .map((scopeName) => scopeName.trim())
         .filter(Boolean)
     );
     return scopes.every((requiredScope) => grantedScopesSet.has(requiredScope));

@@ -9,7 +9,7 @@ import { App } from "./components/App";
 import { getToken } from "../utils/getAccessToken";
 import { jwtDecode } from "jwt-decode";
 
-const rootElement: HTMLElement | null = document.getElementById("container");
+const rootElement = document.getElementById("container");
 const root = rootElement ? createRoot(rootElement) : undefined;
 
 Office.onReady(async (info) => {

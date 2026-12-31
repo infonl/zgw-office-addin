@@ -39,7 +39,7 @@ export class ZaakService {
       : ({ statustoelichting: "-" } satisfies Partial<ZrcType<"Status">>);
 
     const zaakinformatieobjecten = await Promise.all(
-      zaaktype.informatieobjecttypen.map((url: string) =>
+      zaaktype.informatieobjecttypen.map((url) =>
         this.httpService
           .GET<{
             omschrijving: string;

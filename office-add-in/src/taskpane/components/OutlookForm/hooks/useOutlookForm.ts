@@ -208,7 +208,7 @@ export function useOutlookForm() {
     // Only initialize if attachments array is empty or has different length
     if (documents.length !== files.length) {
       const defaultDocuments = files.map(
-        (file: Office.AttachmentDetails) =>
+        (file) =>
           ({
             selected: false,
             vertrouwelijkheidaanduiding: "openbaar",
