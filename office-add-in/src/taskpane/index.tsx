@@ -9,7 +9,7 @@ import { App } from "./components/App";
 import { getToken } from "../utils/getAccessToken";
 import { jwtDecode } from "jwt-decode";
 
-const rootElement: HTMLElement | null = document.getElementById("container");
+const rootElement = document.getElementById("container");
 const root = rootElement ? createRoot(rootElement) : undefined;
 
 Office.onReady(async (info) => {
@@ -30,6 +30,7 @@ Office.onReady(async (info) => {
 if ((module as any).hot) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   (module as any).hot.accept("./components/App", () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- webpack HMR reloads the module synchronously
     const NextApp = require("./components/App").default;
     root?.render(<NextApp />);
   });

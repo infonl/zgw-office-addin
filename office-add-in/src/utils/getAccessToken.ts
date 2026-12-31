@@ -6,14 +6,14 @@
 let cachedToken: string | null = null;
 let tokenPromise: Promise<string> | null = null;
 
-interface ExtendedOfficeContext extends Office.Context {
+type ExtendedOfficeContext = {
   auth?: {
     getAccessTokenAsync: (
       _options: Office.AuthOptions,
       _callback: (_result: Office.AsyncResult<string>) => void
     ) => void;
   };
-}
+} & Office.Context;
 
 export async function getToken(): Promise<string> {
   // If we already have a cached token, return it
@@ -103,7 +103,7 @@ function getTokenThroughContext(): Promise<string> {
         },
         (result) => {
           if (result.status === Office.AsyncResultStatus.Succeeded) {
-            resolve(result.value!);
+            resolve(result.value);
           } else {
             reject(result.error);
           }

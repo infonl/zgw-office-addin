@@ -14,7 +14,7 @@ function getSessionCorrelationId(): string {
       (Office.ContextInformation & { correlationId?: string }) | undefined;
     _sessionCorrelationId = diagnostics?.correlationId ?? crypto.randomUUID();
   }
-  return _sessionCorrelationId!;
+  return _sessionCorrelationId;
 }
 
 export function useHttp() {

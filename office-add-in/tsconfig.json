@@ -2,6 +2,7 @@
   "extends": "../tsconfig.json",
   "compilerOptions": {
     "rootDir": "..",
-    "types": ["office-js", "node"]
+    "types": ["office-js", "node"],
+    "isolatedModules": true
   }
 }

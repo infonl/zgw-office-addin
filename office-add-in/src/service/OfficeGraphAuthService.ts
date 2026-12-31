@@ -74,7 +74,7 @@ export class OfficeGraphAuthService implements GraphAuthService {
     const grantedScopesSet = new Set(
       payload.scp
         ?.split(" ")
-        .map((scopeName: string) => scopeName.trim())
+        .map((scopeName) => scopeName.trim())
         .filter(Boolean)
     );
     return scopes.every((requiredScope) => grantedScopesSet.has(requiredScope));
@@ -102,7 +102,7 @@ export class OfficeGraphAuthService implements GraphAuthService {
       getToken().then(resolve).catch(reject);
     })
       .then(async (token) => {
-        let jwtPayload = this.decodeJwtPayload(token);
+        const jwtPayload = this.decodeJwtPayload(token);
 
         this.logger.DEBUG("🔎 TOKEN.SCP (scopes):", jwtPayload?.scp);
         this.logger.DEBUG("🔎 TOKEN.AUD:", jwtPayload?.aud);
@@ -139,7 +139,7 @@ export class OfficeGraphAuthService implements GraphAuthService {
         // 2️⃣ Controleer scopes
         const hasRequiredScopes = this.tokenHasScopes(graphPayload, this.requiredScopes);
         if (!hasRequiredScopes) {
-          const grantedScopes = graphPayload.scp?.split(" ") || [];
+          const grantedScopes = graphPayload.scp?.split(" ") ?? [];
           this.logger.ERROR("Graph token missing required scopes", {
             required: this.requiredScopes,
             granted: grantedScopes,

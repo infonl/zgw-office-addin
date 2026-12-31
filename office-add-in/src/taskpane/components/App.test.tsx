@@ -88,7 +88,7 @@ vi.mock("@fluentui/react-components", () => ({
 }));
 
 vi.mock("@tanstack/react-query", () => ({
-  QueryClient: class QueryClient {},
+  QueryClient: vi.fn(),
   QueryClientProvider: ({ children }: { children: React.ReactNode }) => <>{children}</>,
 }));
 

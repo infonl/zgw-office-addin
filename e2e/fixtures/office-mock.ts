@@ -15,12 +15,12 @@ import * as path from "path";
  * Office.context.document.getFileAsync returns real PDF bytes — matching what
  * the Word path in useAddDocumentToZaak sends to the backend.
  */
-export interface OfficeMockOptions {
+export type OfficeMockOptions = {
   /** Override the filename returned by getFilePropertiesAsync. Defaults to "test-document.pdf". */
   fileName?: string;
   /** Extra bytes appended to the PDF, to test uploads larger than the fixture. Defaults to 0. */
   paddingBytes?: number;
-}
+};
 
 export function officeMockScript(jwt: string, options: OfficeMockOptions = {}): string {
   const pdfPath = path.join(__dirname, "test-document.pdf");
@@ -89,19 +89,19 @@ export function officeMockScript(jwt: string, options: OfficeMockOptions = {}): 
  * Returns a JS string injected via page.addInitScript() before the page loads.
  * Simulates an Outlook host with a mailbox item and attachments.
  */
-export interface OutlookMockOptions {
+export type OutlookMockOptions = {
   /** Subject of the mocked email. Defaults to "Test e-mail onderwerp". */
   subject?: string;
   /** EWS item ID for the email. Defaults to a fake ID. */
   itemId?: string;
   /** Non-inline file attachments on the email. Defaults to one PDF attachment. */
-  attachments?: Array<{
+  attachments?: {
     id: string;
     name: string;
     contentType: string;
     size: number;
-  }>;
-}
+  }[];
+};
 
 export function outlookMockScript(jwt: string, options: OutlookMockOptions = {}): string {
   const subject = options.subject ?? "Test e-mail onderwerp";

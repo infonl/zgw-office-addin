@@ -48,7 +48,7 @@ export class TokenService {
     applicationIdUri?: string;
     testJwks?: string;
   }): TokenService {
-    const tenantId = new URL(options.authority).pathname.split("/").filter(Boolean)[0];
+    const tenantId = new URL(options.authority).pathname.split("/").find(Boolean);
     // Tokens carry the tenant GUID in `iss`; a domain or "common"/"organizations" would make every token fail
     if (!tenantId || !TENANT_ID.test(tenantId))
       throw new Error(
@@ -72,7 +72,7 @@ export class TokenService {
   public async getTokenInfo(token?: string): Promise<TokenInfo> {
     if (!token) throw new Unauthorized();
     try {
-      const cleanedToken = String(token).replace("Bearer ", "");
+      const cleanedToken = token.replace("Bearer ", "");
 
       const { payload } = await jwtVerify<EntraClaims>(cleanedToken, this.config.keys, {
         issuer: this.issuers,

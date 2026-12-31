@@ -10,9 +10,9 @@ export type GraphAttachment = Attachment;
 
 export type GraphMessage = Message;
 
-export interface GraphAuthService {
+export type GraphAuthService = {
   getAccessToken(): Promise<string>;
-}
+};
 
 export type MicrosoftJwtPayload = JwtPayload & {
   aud?: string;

@@ -71,7 +71,8 @@ type EnvSchemaType = z.infer<typeof envSchema>;
 declare global {
   // eslint-disable-next-line @typescript-eslint/no-namespace
   namespace NodeJS {
-    // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+    // Declaration merging with NodeJS.ProcessEnv needs an interface.
+    // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/consistent-type-definitions
     interface ProcessEnv extends EnvSchemaType {}
   }
 }

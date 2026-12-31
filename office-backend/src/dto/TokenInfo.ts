@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: EUPL-1.2+
  */
 
-export interface TokenInfo {
+export type TokenInfo = {
   preferredUsername: string;
   name: string;
   uti?: string;
-}
+};

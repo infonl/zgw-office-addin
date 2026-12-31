@@ -9,21 +9,21 @@ import { useOffice } from "./useOffice";
 import { clearToken } from "../utils/getAccessToken";
 
 // Mock Office.js types
-interface MockAsyncResult<T> {
+type MockAsyncResult<T> = {
   status: Office.AsyncResultStatus;
   value?: T;
   error?: { message: string };
-}
+};
 
-interface MockFile {
+type MockFile = {
   getSliceAsync: Mock;
   closeAsync: Mock;
   sliceCount: number;
-}
+};
 
-interface MockFileProperties {
+type MockFileProperties = {
   url: string;
-}
+};
 
 const mockOfficeContext = {
   host: 0 as Office.HostType,
@@ -265,7 +265,7 @@ describe("useOffice", () => {
       const fileName = await result.current.getFileName();
 
       expect(fileName).toBe("Already Has Extension.eml");
-      expect((fileName.match(/\.eml/g) || []).length).toBe(1);
+      expect((fileName.match(/\.eml/g) ?? []).length).toBe(1);
     });
 
     it("should return default Outlook filename when no subject", async () => {

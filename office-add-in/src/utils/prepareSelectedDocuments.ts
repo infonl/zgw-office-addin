@@ -16,7 +16,7 @@ export async function prepareSelectedDocuments(
 ): Promise<ProcessedDocument[]> {
   // Collect all IDs to translate: email itself + attachments
   const itemsToTranslate: { type: "email" | "attachment"; id: string }[] = [];
-  if (currentEmail && currentEmail.itemId) {
+  if (currentEmail?.itemId) {
     itemsToTranslate.push({ type: "email", id: currentEmail.itemId });
   }
   selectedDocuments.forEach((doc) => {
@@ -37,7 +37,7 @@ export async function prepareSelectedDocuments(
   });
 
   let messageGraphId: string | null = null;
-  if (currentEmail && currentEmail.itemId) {
+  if (currentEmail?.itemId) {
     const emailOfficeId = currentEmail.itemId;
     messageGraphId = officeIdToGraphId.get(emailOfficeId) ?? null;
   }

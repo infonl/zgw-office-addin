@@ -36,7 +36,7 @@ export const test = base.extend<TaskpaneFixture>({
   },
 
   openWithMock: async ({ page }, use) => {
-    await use(async (options: OfficeMockOptions) => {
+    await use(async (options) => {
       await page.unrouteAll();
       return loadTaskpane(page, options);
     });
@@ -48,7 +48,7 @@ export const test = base.extend<TaskpaneFixture>({
   },
 
   openOutlookWithMock: async ({ page }, use) => {
-    await use(async (options: OutlookMockOptions) => {
+    await use(async (options) => {
       await page.unrouteAll();
       return loadOutlookTaskpane(page, options);
     });
