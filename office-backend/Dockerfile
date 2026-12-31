@@ -20,6 +20,10 @@ COPY --from=base / /
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
     NODE_VERSION=26.15.1
 
+# Debug logging is off in production. Override at container start to enable it, for example with
+# `docker run -e NODE_ENV=development`
+ENV NODE_ENV=production
+
 # Set the working directory
 WORKDIR /app
 
