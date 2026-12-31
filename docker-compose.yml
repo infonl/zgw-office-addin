@@ -35,6 +35,8 @@ services:
     image: ghcr.io/infonl/zgw-office-addin-backend:dev
     environment:
       - APP_ENV=local
+      # Set NODE_ENV=development to enable debug logging
+      - NODE_ENV=${NODE_ENV:-production}
       - JWT_SECRET=${JWT_SECRET:-openZaakSecretKey}
       - API_BASE_URL=http://openzaak.local:8000
       - FRONTEND_URL=https://localhost:3000
