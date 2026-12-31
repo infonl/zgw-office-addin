@@ -22,6 +22,7 @@ jobs:
     runs-on: ubuntu-26.04
     outputs:
       changed: ${{ steps.list-changed.outputs.changed }}
+      imageschanged: ${{ steps.images-changed.outputs.changed }}
       needsbump: ${{ steps.testbump.outputs.needsbump }}
     steps:
       - name: Checkout repository
@@ -41,6 +42,20 @@ jobs:
         id: list-changed
         run: |
           changed=$(ct list-changed --target-branch ${{ github.event.repository.default_branch }})
+          if [[ -n "$changed" ]]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The images are only started in Kubernetes by helm-test, so changes to how they are built or
+      # started need that job as well, also when the chart itself did not change
+      - name: Check if the Docker images changed
+        id: images-changed
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.event.repository.default_branch }}...HEAD" -- \
+            office-add-in/Dockerfile office-add-in/entrypoint.sh 'office-add-in/*.template' \
+            office-backend/Dockerfile office-backend/entrypoint.sh)
           if [[ -n "$changed" ]]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
@@ -74,7 +89,7 @@ jobs:
   helm-test:
     runs-on: ubuntu-26.04
     needs: helm-lint
-    if: ${{ needs.helm-lint.outputs.changed == 'true' }}
+    if: ${{ needs.helm-lint.outputs.changed == 'true' || needs.helm-lint.outputs.imageschanged == 'true' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -131,7 +146,7 @@ jobs:
 
       - name: Run chart-testing (install)
         run: |
-          ct install --target-branch ${{ github.event.repository.default_branch }} \
+          ct install --charts charts/office-add-in \
             --helm-extra-set-args "--set frontend.image.tag=test --set frontend.image.pullPolicy=Never --set backend.image.tag=test --set backend.image.pullPolicy=Never"
 
   bump-chart:
