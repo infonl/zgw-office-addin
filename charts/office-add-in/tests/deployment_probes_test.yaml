@@ -1,0 +1,70 @@
+# SPDX-FileCopyrightText: 2026 INFO.nl
+# SPDX-License-Identifier: EUPL-1.2+
+
+suite: deployment health probes and security context
+values:
+  - ../values-test.yaml
+tests:
+  - it: probes the frontend over HTTP by default
+    template: templates/frontend-deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet
+          value: &frontendHttp
+            path: /health
+            port: 8080
+            scheme: HTTP
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet
+          value: *frontendHttp
+
+  - it: probes the frontend over HTTPS when enableHttps is set
+    template: templates/frontend-deployment.yaml
+    set:
+      frontend.enableHttps: true
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet
+          value: &frontendHttps
+            path: /health
+            port: 8443
+            scheme: HTTPS
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet
+          value: *frontendHttps
+
+  - it: probes the backend
+    template: templates/backend-deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].livenessProbe.httpGet
+          value: &backendHttp
+            path: /health
+            port: 3003
+      - equal:
+          path: spec.template.spec.containers[0].readinessProbe.httpGet
+          value: *backendHttp
+
+  # UID and GID 10001 are the users created in office-add-in/Dockerfile and office-backend/Dockerfile
+  - it: runs both containers as the non-root image user without extra privileges
+    templates:
+      - templates/frontend-deployment.yaml
+      - templates/backend-deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].securityContext
+          value:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+      - equal:
+          path: spec.template.spec.securityContext
+          value:
+            fsGroup: 10001
+            seccompProfile:
+              type: RuntimeDefault
