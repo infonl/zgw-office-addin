@@ -60,6 +60,10 @@ spec:
               value: {{ .Values.frontend.enableHttps | default "false" | quote }}
             - name: MAX_BODY_SIZE
               value: {{ .Values.frontend.maxBodySize | default "80M" | quote }}
+            {{- with .Values.frontend.frameAncestors }}
+            - name: FRAME_ANCESTORS
+              value: {{ . | quote }}
+            {{- end }}
             - name: APP_ENV
               value: {{ .Values.common.appEnv | default "production" | quote }}
           livenessProbe:

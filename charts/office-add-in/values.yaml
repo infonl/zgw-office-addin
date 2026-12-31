@@ -29,6 +29,8 @@ frontend:
   enableHttps: false
   # -- Maximum request body size for uploads, in nginx notation (e.g. 80M). Applies to both the frontend proxy and the backend; documents are sent base64-encoded, so allow about 4/3 of the largest file size
   maxBodySize: 80M
+  # -- Hosts besides the add-in itself that may frame the add-in pages, as a space-separated CSP frame-ancestors source list. Defaults to the Office hosts; only change this when Office loads the add-in from a host that is not covered
+  frameAncestors: "https://*.officeapps.live.com https://*.office.com https://*.office365.com https://*.cloud.microsoft https://*.sharepoint.com"
   # -- Resource limits and requests for the frontend container
   resources:
     limits:

@@ -42,12 +42,12 @@ server {
     gzip_static on;
     gzip_vary on;
 
-    # Security headers
-    add_header X-Content-Type-Options "nosniff" always;
-    add_header X-Frame-Options "SAMEORIGIN" always;
-    add_header X-XSS-Protection "1; mode=block" always;
-    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
-    add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+    # Security headers. nginx only inherits add_header directives from the server level into
+    # locations that set none of their own, so every location with its own add_header lines
+    # includes these headers again. The taskpane is framed by Office, so framing is restricted
+    # with CSP frame-ancestors (FRAME_ANCESTORS) instead of X-Frame-Options, which Office on the
+    # web does not allow.
+    include __SECURITY_HEADERS_FILE__;
 
     # Custom error responses — empty body, no nginx-branded HTML.
     # server_tokens off (above) suppresses the version number from the Server header.
@@ -65,6 +65,7 @@ server {
         access_log off;
         default_type application/json;
         add_header Cache-Control "no-store, no-cache, must-revalidate, proxy-revalidate" always;
+        include __SECURITY_HEADERS_FILE__;
         return 200 '{"status":"ok"}';
     }
 
@@ -103,6 +104,7 @@ server {
         client_max_body_size __MAX_BODY_SIZE__;
         try_files $uri =404;
         add_header Cache-Control "no-store, no-cache, must-revalidate" always;
+        include __SECURITY_HEADERS_FILE__;
 
         # CORS headers for Office Add-ins
         add_header Access-Control-Allow-Origin $cors_origin always;

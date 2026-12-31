@@ -19,6 +19,8 @@ services:
       - MSAL_AUTHORITY=https://login.microsoftonline.com/e2e00000-0000-0000-0000-000000000000
       - MSAL_REDIRECT_URI=https://localhost:3000
       - MSAL_SCOPES=api://localhost:3000/e2e-client-id/access_as_user
+      # The e2e wrapper (http://localhost:4000) frames the taskpane
+      - FRAME_ANCESTORS=https://*.officeapps.live.com https://*.office.com https://*.office365.com https://*.cloud.microsoft https://*.sharepoint.com http://localhost:4000
 
   # backend waits for seed data. Tokens are verified against AUTH_TEST_JWKS (public half of
   # e2e/fixtures/test-signing-key.pem) instead of Entra ID; MSAL_CLIENT_ID / MSAL_AUTHORITY set

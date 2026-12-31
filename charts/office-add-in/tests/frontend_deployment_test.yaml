@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: 2026 INFO.nl
+# SPDX-License-Identifier: EUPL-1.2+
+
+suite: frontend deployment
+templates:
+  - templates/frontend-deployment.yaml
+set:
+  common.msalClientId: "test-client-id"
+  common.frontendUrl: "https://office-add-in.example.com"
+tests:
+  - it: should allow the Office hosts to frame the add-in by default
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: FRAME_ANCESTORS
+            value: "https://*.officeapps.live.com https://*.office.com https://*.office365.com https://*.cloud.microsoft https://*.sharepoint.com"
+
+  - it: should pass a custom frameAncestors value to the frontend
+    set:
+      frontend.frameAncestors: "https://*.office.com https://office.example.com"
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: FRAME_ANCESTORS
+            value: "https://*.office.com https://office.example.com"
+
+  - it: should reject a frameAncestors value with characters that are not allowed
+    set:
+      frontend.frameAncestors: 'https://example.com"; add_header X-Evil 1'
+    asserts:
+      - failedTemplate: {}
