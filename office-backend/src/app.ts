@@ -135,3 +135,5 @@ fastify.listen(
     LoggerService.log(`🚀 Server running at ${address}`);
   },
 );
+
+export { fastify };
